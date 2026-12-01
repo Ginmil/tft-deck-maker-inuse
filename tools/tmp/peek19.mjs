@@ -1,4 +1,4 @@
-const j = await (await fetch('https://raw.communitydragon.org/latest/cdragon/tft/ko_kr.json')).json();
+const j = await (await fetch('https://raw.communitydragon.org/pbe/cdragon/tft/ko_kr.json')).json();
 const sd = j.setData || []; console.log('setData', sd.map(s => `${s.number}:${s.mutator}:${(s.champions||[]).length}`).join(' '));
 console.log('sets keys', Object.keys(j.sets || {}).join(','));
 const s19 = sd.filter(s => String(s.number) === '19');
