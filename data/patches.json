@@ -1,0 +1,398 @@
+{
+  "_설명": "TFT 패치 일정 + 패치노트 요약. 날짜는 라이엇 공식 일정(태평양 시간). Set 18 경기 데이터에는 패치 번호가 없어서(game_version 이 'TFT Unreal Version ?.?.?.?') 경기 시각으로 패치를 정함. 경계 = 날짜 21:00 UTC(다음 날 06:00 KST). balance: false = 밸런스 변경 없는 패치 → 통계는 직전 패치와 합침. changes: kind(champion|trait|augment|wisp|item), match(데이터 id 일부, 대소문자 무시) 또는 name(데이터에 없는 증강·수호령은 이름 그대로), dir(buff|nerf|adjust), scale(영향 크기 0~1, 기본 1), minCount(시너지의 특정 단계만 바뀐 경우 그 인원 — 덱이 그 인원까지 간 판 비율만큼만 반영, 예: 나무정령 9단계 너프는 9), note(짧은 요약).",
+  "schedule_source": "https://support.riotgames.com/en-us/tft/events/patch-schedule-teamfight-tactics",
+  "patches": [
+    {
+      "patch": "18.1",
+      "date": "2026-08-26"
+    },
+    {
+      "patch": "18.2",
+      "date": "2026-09-10"
+    },
+    {
+      "patch": "18.2b",
+      "date": "2026-09-15"
+    },
+    {
+      "patch": "18.3",
+      "date": "2026-09-23"
+    },
+    {
+      "patch": "18.3b",
+      "date": "2026-09-25"
+    },
+    {
+      "patch": "18.4",
+      "date": "2026-10-07"
+    },
+    {
+      "patch": "18.4b",
+      "date": "2026-10-08"
+    },
+    {
+      "patch": "18.5",
+      "date": "2026-10-21"
+    },
+    {
+      "patch": "18.5b",
+      "date": "2026-10-23"
+    },
+    {
+      "patch": "18.5c",
+      "date": "2026-10-27"
+    },
+    {
+      "patch": "18.6",
+      "date": "2026-11-04",
+      "balance": true,
+      "summary": "전략가의 왕관(대회) 패치라 변경은 작음. 1·2·4코스트 일부 챔피언과 개화·날렵이 소폭 버프, 나무정령 9단계 너프, 일부 증강·수호령 조정. TFT 전용 클라이언트 출시.",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-6/",
+      "changes": [
+        {
+          "kind": "champion",
+          "match": "Kobuko",
+          "dir": "buff",
+          "note": "스킬 체력 회복량 285/335/480 → 300/350/550"
+        },
+        {
+          "kind": "champion",
+          "match": "RekSai",
+          "dir": "buff",
+          "note": "스킬 체력 회복량 10/14/20 → 10/16/24"
+        },
+        {
+          "kind": "champion",
+          "match": "Murkwolf",
+          "dir": "buff",
+          "note": "강화된 기본 공격 피해량 65/100/160 → 65/100/180"
+        },
+        {
+          "kind": "champion",
+          "match": "Malphite",
+          "dir": "buff",
+          "note": "보호막 735/885 → 750/925, 스킬 피해량 40/60 → 100/150"
+        },
+        {
+          "kind": "champion",
+          "match": "Nidalee",
+          "dir": "buff",
+          "note": "공격력 형태: 회복 300/450 → 325/550, 세 번째 추가 피해 125% → 140% · 주문력 형태: 강화 공격 185/275 → 195/295, 세 번째 공격 330/500 → 350/525"
+        },
+        {
+          "kind": "champion",
+          "match": "Sentinel",
+          "dir": "buff",
+          "scale": 0.6,
+          "note": "보호막 체력 계수 10% → 12%"
+        },
+        {
+          "kind": "trait",
+          "match": "DA_18_Blossom",
+          "dir": "buff",
+          "scale": 0.6,
+          "minCount": 7,
+          "note": "공격력/주문력 12/30/50/55% → 12/30/55/65% (상위 단계)"
+        },
+        {
+          "kind": "trait",
+          "match": "DA_18_Sprykin",
+          "dir": "buff",
+          "scale": 0.6,
+          "note": "커다란 털뭉치 친구 원거리 기수 공격력/주문력 15/28/33% → 15/30/38%"
+        },
+        {
+          "kind": "trait",
+          "match": "DA_18_Elderwood",
+          "dir": "nerf",
+          "minCount": 9,
+          "note": "(9) 구간 추가 체력 25% → 10% (9단계만)"
+        },
+        {
+          "kind": "augment",
+          "name": "시계태엽 윤활유",
+          "dir": "buff",
+          "note": "발동당 공격 속도 10% → 12%"
+        },
+        {
+          "kind": "augment",
+          "name": "커져라",
+          "dir": "nerf",
+          "note": "나비정령 추가 공격력/주문력 50% → 35%"
+        },
+        {
+          "kind": "augment",
+          "name": "주인공 버프",
+          "dir": "buff",
+          "note": "기본 방어력·마법 저항력 8 → 10"
+        },
+        {
+          "kind": "augment",
+          "name": "흥청망청",
+          "dir": "buff",
+          "note": "최초 골드 획득량 6 → 7"
+        },
+        {
+          "kind": "augment",
+          "name": "경쟁을 넘어서",
+          "dir": "buff",
+          "note": "렝가 체력 회복 공유 25% → 50%, 카직스 마나 공유 50% → 70%"
+        },
+        {
+          "kind": "wisp",
+          "name": "골동품 수레",
+          "dir": "nerf",
+          "note": "상징 비용 15 → 17골드"
+        },
+        {
+          "kind": "wisp",
+          "name": "중도",
+          "dir": "nerf",
+          "note": "비용 4 → 5골드, 업그레이드 비용 3 → 4골드"
+        }
+      ],
+      "source_ko": "https://lolchess.gg/guide/patch-notes/578"
+    },
+    {
+      "patch": "18.6b",
+      "date": "2026-11-07",
+      "balance": false,
+      "summary": "11/6·11/10 중간 패치(공식 노트의 Mid-Patch Update). 버그 수정·클라이언트 개선만, 밸런스 변경 없음 → 통계는 18.6 과 합침.",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-6/"
+    },
+    {
+      "patch": "18.7",
+      "date": "2026-11-17",
+      "balance": true,
+      "summary": "세트 18 마지막 패치(세트 19 프리즘 투어 전). 1~4코 여러 챔피언 버프, 케넨 날렵이·아이번 나무정령·돌거북 소환사로 시너지 변경, 나무정령(5 이상)·날렵이(7)·협곡야수(7) 너프, 악의 여단(7)·지옥불(5·7)·원시 버프, 재조합기 같은 아이템 연속 방지, 증강 조정.",
+      "source": "https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-18-7/",
+      "source_note": "11/18 라이엇 공식 한국어 노트와 대조(처음엔 tftanalytics·tftips 정리본으로 입력). 코부코 4성 수치 30은 공식 노트 오기로 보여 제외.",
+      "changes": [
+        {
+          "kind": "champion",
+          "match": "Cinderling",
+          "dir": "buff",
+          "note": "스킬 피해량 310/465/700 → 330/495/745"
+        },
+        {
+          "kind": "champion",
+          "match": "Kobuko",
+          "dir": "buff",
+          "note": "스킬 피해량(주문력) 70/105/150 → 80/120/180, 체력 계수 10% → 15%"
+        },
+        {
+          "kind": "champion",
+          "match": "Leona",
+          "dir": "buff",
+          "note": "스킬 피해량 방어력 계수 1.5/2.7/4.06 → 1.8/3/4.36"
+        },
+        {
+          "kind": "champion",
+          "match": "Ornn",
+          "dir": "buff",
+          "note": "유물 기준치 230,000/410,000 → 210,000/370,000"
+        },
+        {
+          "kind": "champion",
+          "match": "Sentry",
+          "dir": "buff",
+          "note": "조약돌 스킬 피해량 160/240/360 → 170/255/385"
+        },
+        {
+          "kind": "champion",
+          "match": "Elise",
+          "dir": "buff",
+          "note": "스킬 피해량 35/50/80 → 40/60/90"
+        },
+        {
+          "kind": "champion",
+          "match": "Kayle",
+          "dir": "buff",
+          "note": "적중 시 스킬 피해 65/97/110 → 68/102/115"
+        },
+        {
+          "kind": "champion",
+          "match": "Teemo",
+          "dir": "buff",
+          "note": "버섯이 커짐, 버섯 복제 확률 10/12/15% → 12/15/18%"
+        },
+        {
+          "kind": "champion",
+          "match": "Scuttlecrab",
+          "dir": "buff",
+          "note": "땅속에서도 공격, 기본 공격력 50/75/112.5 → 60/90/135"
+        },
+        {
+          "kind": "champion",
+          "match": "Warwick",
+          "dir": "buff",
+          "note": "물기 피해 3성만 535 → 560",
+          "scale": 0.3
+        },
+        {
+          "kind": "champion",
+          "match": "KhaZix",
+          "dir": "buff",
+          "note": "기본 피해 230/310/450 → 240/325/480, 고립 피해 250/350/530 → 260/360/540"
+        },
+        {
+          "kind": "champion",
+          "match": "Aphelios",
+          "dir": "buff",
+          "note": "달빛 파동 피해량 450/675 → 500/750"
+        },
+        {
+          "kind": "champion",
+          "match": "LeBlanc",
+          "dir": "buff",
+          "note": "유닛 복제가 조금 좋아짐 (수치 미공개)",
+          "scale": 0.3
+        },
+        {
+          "kind": "champion",
+          "match": "Krug18",
+          "dir": "adjust",
+          "note": "소환사 시너지로 변경(요릭처럼 작동, 꼬마 돌거북 소환 시 최대 체력 +15%), 꼬마 돌거북 기본 체력 50/100/180 → 50/75/150"
+        },
+        {
+          "kind": "champion",
+          "match": "Kennen",
+          "dir": "buff",
+          "note": "날렵이 시너지 추가",
+          "scale": 0.5
+        },
+        {
+          "kind": "champion",
+          "match": "Ivern",
+          "dir": "buff",
+          "note": "나무정령 시너지 추가",
+          "scale": 0.5
+        },
+        {
+          "kind": "trait",
+          "match": "DA_18_Coven",
+          "dir": "buff",
+          "note": "패배당 정수 22/28/35/60 → 22/28/35/70 (7단계만)",
+          "minCount": 7,
+          "scale": 0.6
+        },
+        {
+          "kind": "trait",
+          "match": "DA_18_Inferno",
+          "dir": "buff",
+          "note": "지옥불 화상 1/1/3/4 → 1/1/4/5 (5·7단계)",
+          "minCount": 5
+        },
+        {
+          "kind": "trait",
+          "match": "DA_18_Elderwood",
+          "dir": "nerf",
+          "note": "(5) 나무 추가 체력 200 → 125, 깊은숲 수호자 기본 체력 450 → 375 (5단계 이상)",
+          "minCount": 5
+        },
+        {
+          "kind": "trait",
+          "match": "DA_18_Sprykin",
+          "dir": "nerf",
+          "note": "(7) 추가 체력 55% → 45%, 공격 속도 55% → 45%, 7단계 보너스 100% → 75%",
+          "minCount": 7
+        },
+        {
+          "kind": "trait",
+          "match": "DA_Riftbeast18",
+          "dir": "nerf",
+          "note": "(7) 공격력/주문력 5% → 4%",
+          "minCount": 7
+        },
+        {
+          "kind": "trait",
+          "match": "DA_18_Fae",
+          "dir": "nerf",
+          "note": "마지막 기준치 888,888 → 720,000",
+          "scale": 0.3
+        },
+        {
+          "kind": "trait",
+          "match": "DA_Primal18",
+          "dir": "buff",
+          "note": "불사조 최대 재료 4 → 6개, 재료당 처치 14 → 12",
+          "scale": 0.5
+        },
+        {
+          "kind": "trait",
+          "name": "일월식",
+          "dir": "adjust",
+          "note": "일월식 지연 시간 8 → 9초, 처치 반복 시간 3.5 → 3초"
+        },
+        {
+          "kind": "augment",
+          "name": "대출 선지급",
+          "dir": "buff",
+          "note": "골드 20 → 22"
+        },
+        {
+          "kind": "augment",
+          "name": "역전의 서막",
+          "dir": "buff",
+          "note": "잃은 체력당 공격 속도 0.3% → 0.4%"
+        },
+        {
+          "kind": "augment",
+          "name": "힘을 실은 제련",
+          "dir": "buff",
+          "note": "조합 아이템 2 → 3"
+        },
+        {
+          "kind": "augment",
+          "name": "판도라의 아이템 II++",
+          "dir": "buff",
+          "note": "최초 골드 6 → 7"
+        },
+        {
+          "kind": "augment",
+          "name": "예상된 예상 밖의 결과",
+          "dir": "adjust",
+          "note": "주사위 굴림 사이 지연 시간 감소"
+        },
+        {
+          "kind": "augment",
+          "name": "부식",
+          "dir": "nerf",
+          "note": "2초당 방어력·마법 저항력 감소 4 → 3"
+        },
+        {
+          "kind": "augment",
+          "name": "전기 충전 II",
+          "dir": "nerf",
+          "note": "스테이지당 피해량 80/110/140 → 65/90/120"
+        },
+        {
+          "kind": "augment",
+          "name": "화력 집중",
+          "dir": "nerf",
+          "note": "5초당 공격력 5% → 4%"
+        },
+        {
+          "kind": "augment",
+          "name": "투자 전략 I",
+          "dir": "nerf",
+          "note": "이자당 체력 9 → 8"
+        },
+        {
+          "kind": "augment",
+          "name": "투자 전략 II",
+          "dir": "nerf",
+          "note": "이자당 체력 12 → 10"
+        },
+        {
+          "kind": "augment",
+          "name": "하나로 뭉치는 거지",
+          "dir": "nerf",
+          "note": "공격 속도 30% → 25%"
+        }
+      ],
+      "date_note": "한국 서버는 11/18 적용(사용자 확인) → 경계 11/18 06:00 KST"
+    }
+  ],
+  "notes_source": "라이엇 공식 패치노트(teamfighttactics.leagueoflegends.com) 기준. 한글 이름·정리는 롤체지지(lolchess.gg/guide/patch-notes) 참고 — 11/15 18.6 수치를 두 곳 대조해 일치 확인. 패치 날짜는 일정표 페이지가 아닌 실제 공개된 노트 기준(일정표의 11/11 18.7 은 실제로 없었음)."
+}

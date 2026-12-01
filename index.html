@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TFT 덱 메이커</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top"><div class="top-in">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>TFT 덱 메이커</h1>
+        <p id="setLabel" class="muted">데이터를 불러와 주세요</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="home" role="tab">홈</button>
+      <button class="tab" data-tab="meta" role="tab">메타 덱</button>
+      <button class="tab" data-tab="patch" role="tab">패치 노트</button>
+      <button class="tab" data-tab="emblem" role="tab">상징 팀 메이커</button>
+      <button class="tab" data-tab="builds" role="tab">도감</button>
+      <button class="tab" data-tab="builder" role="tab">배치툴</button>
+    </nav>
+
+    <details class="databar" id="databar">
+      <summary>데이터</summary>
+      <div class="row">
+        <input id="srcUrl" type="url" spellcheck="false" aria-label="데이터 URL">
+        <button id="btnFetch" class="btn primary">불러오기</button>
+      </div>
+      <div class="row">
+        <label class="btn ghost file">JSON 파일 열기<input id="fileInput" type="file" accept=".json,application/json" hidden></label>
+        <button id="btnSample" class="btn ghost">샘플 데이터 (테스트용)</button>
+        <select id="setSelect" aria-label="세트 선택" hidden></select>
+      </div>
+      <div class="row weights">
+        <label class="check"><input type="checkbox" id="useWeights" checked> <span id="weightLabel">통계 가중치 없음 (기본 점수)</span></label>
+        <label class="btn ghost file">가중치 파일 열기<input id="weightInput" type="file" accept=".json,application/json" hidden></label>
+      </div>
+      <p id="status" class="status muted"></p>
+    </details>
+  </div></header>
+
+  <main>
+
+    
+    <!-- 덱을 새로 짜는 탭(상징 팀 메이커·아이템으로 찾기)에서만 보임 -->
+    <!-- 3. 상징 -->
+    <!-- 0. 홈 (11/18: TFT Note·롤체지지 참고 — 한 줄 소개 + 데이터 상태, 검색창 자리엔 상징 고르기, 티어 덱 카드, 패치 예측 배너) -->
+    <section class="panel" id="panel-home">
+      <div class="home" id="homeView"><div class="empty">데이터를 불러오는 중…</div></div>
+    </section>
+
+    <section class="panel" id="panel-emblem" hidden>
+      <p class="help">가진 상징을 눌러 담으세요. 같은 상징을 여러 번 누르면 개수가 늘어나요. <b>고른 상징만으로 되는 랭커 메타 덱</b>과 랭커가 그 상징으로 실제 쓴 보드를 찾아줘요.</p>
+      <div class="picked" id="emblemPicked"></div>
+      <input class="filter" id="emblemFilter" placeholder="상징 검색">
+      <div class="grid" id="emblemGrid"></div>
+      <details class="extra">
+        <summary>시너지 계산 추천 설정 (맨 아래 참고용 추천에만 적용)</summary>
+      <div class="settings optBar" id="globalSettings">
+              <label>레벨(인원)
+          <select id="size">
+            <option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option>
+          </select>
+        </label>
+        <label>최대 코스트
+          <select id="maxCost">
+            <option value="3">3코 이하</option><option value="4">4코 이하</option><option value="5" selected>전체</option>
+          </select>
+        </label>
+        <label>5코스트
+          <select id="max5">
+            <option value="0">안 씀</option><option value="1">1개까지</option><option value="2" selected>2개까지</option><option value="99">제한 없음</option>
+          </select>
+        </label>
+        <label id="specialWrap" hidden>특수 기물(<span id="specialName"></span>)
+          <select id="specialMode">
+            <option value="both" selected>있는 덱·없는 덱 둘 다</option><option value="with">포함</option><option value="without">제외</option>
+          </select>
+        </label>
+      </div>
+        <p class="muted small" style="margin:12px 0 6px">추가로 맞추고 싶은 시너지</p>
+        <div class="traitList" id="emblemTraitList"></div>
+      </details>
+      <button class="btn primary big" id="runEmblem">팀 만들기</button>
+    </section>
+
+    <!-- 1. 시너지 -->
+
+    <!-- 2. 아이템 (11/17 사용자 판단으로 탭에서 뺌 — 배치툴의 남은 아이템 배분이 대신함. 코드 연결은 남겨 둠) -->
+    <section class="panel" id="panel-items" hidden>
+      <div class="bdItemTabs itemMode" id="itemMode" role="tablist">
+        <button class="bp on" data-mode="full">완성 아이템</button>
+        <button class="bp" data-mode="comp">재료 아이템</button>
+      </div>
+      <p class="help" id="itemHelp">가지고 있는 완성 아이템을 고르세요. 아이템을 가장 잘 쓰는 캐리와 그 캐리 중심 덱을 찾아줍니다.</p>
+      <div class="picked" id="itemPicked"></div>
+      <div class="craftable" id="craftable" hidden></div>
+      <input class="filter" id="itemFilter" placeholder="아이템 검색">
+      <div class="grid" id="itemGrid"></div>
+      <button class="btn primary big" id="runItems">캐리 & 덱 찾기</button>
+    </section>
+
+    <!-- 0-1. 패치 노트 → 메타 덱 영향 예측 -->
+    <section class="panel" id="panel-patch" hidden>
+      <div class="pnTop"><p class="help">패치에서 바뀐 챔피언·시너지가 메타 덱의 <b>어느 자리</b>에 있는지로 성적 변화를 <b>예측</b>하고, 패치 후 랭커 경기로 <b>실제 결과와 비교</b>해요.</p>
+        <div class="pillFilters" id="patchChips" role="tablist" aria-label="패치 고르기"></div></div>
+      <div id="patchView"></div>
+    </section>
+
+    <!-- 0. 메타 덱 (랭커 통계) -->
+    <section class="panel" id="panel-meta" hidden>
+      <p class="help" id="metaHelp">티어표와 같은 덱 묶음을 카드로 보여줘요. 종류·시너지·챔피언으로 거르고, 티어·평균 등수·판수·1등률로 정렬할 수 있어요.</p>
+      <div class="metaTop">
+      <div class="bdItemTabs itemMode" id="metaView" role="tablist">
+        <button class="bp on" data-view="tier">티어표</button>
+        <button class="bp" data-view="list">덱 목록</button>
+      </div>
+      <div class="pillFilters metaPatchChips" id="metaPatchChips" role="tablist" aria-label="패치 고르기"></div>
+      </div>
+      <div class="settings">
+        <label id="metaSortWrap">정렬 <select id="metaSort"><option value="tier" selected>티어</option><option value="avg">평균 등수</option><option value="pick">판수</option><option value="win">1등률</option></select></label>
+        <label id="metaKindWrap">종류 <select id="metaKind"><option value="all" selected>전체</option><option value="reroll">리롤</option><option value="level">레벨업</option><option value="value">밸류</option></select></label>
+        <label id="metaTraitWrap">시너지 <select id="metaTrait"><option value="">전체</option></select></label>
+        <input class="filter" id="metaQ" placeholder="챔피언 이름 (들어간 덱)">
+        <label>최소 판수 <select id="metaMin"><option>8</option><option selected>15</option><option>30</option><option>50</option></select></label>
+      </div>
+      <p class="patchInfo" id="metaPatch" hidden></p>
+      <div id="metaTiers" class="metaTiers"></div>
+      <div id="metaList" class="metaList"></div>
+    </section>
+
+    <!-- 4. 도감 (11/17: 챔피언 3신기 → 챔피언·아이템·시너지 + 랭커 통계) -->
+    <section class="panel" id="panel-builds" hidden>
+      <div class="dexBar">
+        <div class="bdItemTabs itemMode" id="dexKind" role="tablist">
+          <button class="bp on" data-kind="champ">챔피언</button>
+          <button class="bp" data-kind="item">아이템</button>
+          <button class="bp" data-kind="trait">시너지</button>
+        </div>
+        <input class="filter" id="buildFilter" placeholder="이름·시너지 검색">
+      </div>
+      <div class="tierLayout"><section id="buildList" class="dexList"></section><aside class="tierDetail" id="dexDetail" aria-live="polite"></aside></div>
+    </section>
+
+    <!-- 5. 배치툴 (11/16 새 디자인) -->
+    <section class="panel" id="panel-builder" hidden>
+      <div class="b2head">
+        <button class="btn bdBack" id="bdBack" hidden title="이전 화면으로 (브라우저 뒤로 가기와 같아요)">← 돌아가기</button>
+        <input id="bdName" placeholder="배치 이름" aria-label="배치 이름">
+        <span class="muted" id="bdCount"></span>
+        <span class="sp"></span>
+        <select id="bdLoad" aria-label="저장한 배치 불러오기"></select>
+        <button class="btn" id="bdClear">비우기</button>
+        <button class="btn" id="bdPaste" title="사이트 배치 코드나 게임 팀 코드를 붙여넣기">코드 붙여넣기</button>
+        <button class="btn" id="bdCopy" title="이 사이트에서 다시 열 수 있는 코드 (별·아이템·자리 포함)">배치 코드 복사</button>
+        <button class="btn" id="bdGameCode" title="게임 클라이언트 팀 플래너에 붙여넣는 코드 (챔피언만)">게임 팀 코드 복사</button>
+        <button class="btn primary" id="bdSave">저장</button>
+      </div>
+      <div class="b2layout">
+        <aside class="b2panel b2traits" aria-label="시너지"><h3>시너지</h3><div class="tlist" id="bdTraits"></div></aside>
+        <section class="b2center">
+          <div class="b2board">
+            <div class="b2boardHead"><span>▲ 적 방향 (앞줄)</span><span class="hr"><span id="bdGold"></span><span class="hist">
+              <button id="bdUndo" disabled title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+              <button id="bdRedo" disabled title="다시 실행 (Ctrl+Shift+Z)" aria-label="다시 실행"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+            </span></span></div>
+            <div class="b2grid" id="bdBoard"></div>
+            <div class="b2unit" id="bdUnit" hidden></div>
+            <div class="b2alpha" id="bdAlpha" hidden></div>
+            <p class="b2hint">오른쪽에서 챔피언을 누르거나 끌어다 놓으세요. 칸끼리 끌어서 옮기고, 보드 밖으로 끌어내거나 × 로 빼요(낀 아이템도 끌어내면 빠져요). 별을 누르면 2성 ↔ 3성. 챔피언을 고른 상태에서 아이템을 누르면 그 챔피언에게, 아니면 남은 아이템 칸에 들어가요. 왼쪽 시너지를 누르면 그 시너지 챔피언 목록으로 가요. 협곡야수 3명부터 우두머리 표식을 끌어다 줄 수 있어요.</p>
+          </div>
+          <div class="b2panel b2tray">
+            <div class="b2trayHead"><h3>남은 아이템</h3><button class="btn small" id="bdInvClear">비우기</button></div>
+            <div class="b2inv" id="bdInv"></div>
+            <div class="carryRow">
+              <span class="lbl">아이템 줄 챔피언<small>누르면 그 챔피언에게 먼저 줘요 · 안 고르면 알아서</small></span>
+              <div class="carryChips" id="bdCarries"></div>
+              <button class="btn primary" id="bdAssign">아이템 자동 배분</button>
+            </div>
+            <div id="bdAssignOut"></div>
+          </div>
+        </section>
+        <aside class="b2panel b2side" aria-label="챔피언과 아이템">
+          <div class="seg" id="bdSeg" role="group"><button data-v="champ" aria-pressed="true">챔피언</button><button data-v="item" aria-pressed="false">아이템</button></div>
+          <div id="bdChampPane">
+            <div class="itabs" id="bdPtabs"><button data-p="cost" aria-pressed="true">비용별</button><button data-p="origin" aria-pressed="false">계열별</button><button data-p="class" aria-pressed="false">직업별</button></div>
+            <input class="search" id="bdFilter" placeholder="챔피언·시너지 검색">
+            <div class="costs" id="bdCosts"></div>
+            <div class="pgrid" id="bdPal"></div>
+          </div>
+          <div id="bdItemPane" hidden>
+            <div class="itabs" id="bdItabs"></div>
+            <input class="search" id="bdItemFilter" placeholder="아이템 검색 (전체)">
+            <p class="itip" id="bdItip"></p>
+            <div class="igrid" id="bdItems"></div>
+          </div>
+        </aside>
+      </div>
+      <div class="b2recBar">
+        <h2>다음 수 추천</h2>
+        <label>목표 레벨
+          <select id="bdRecSize">
+            <option value="0" selected>다음 레벨 (자동)</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="bdRecFlex"> 아이템 없는 챔피언은 바꿔도 돼요</label>
+        <button class="btn primary" id="bdRecommend">이 보드로 다음 수 추천</button>
+      </div>
+      <p class="muted small">보드의 챔피언을 유지하고 남은 자리를 채워요 · 낀 상징은 상징으로, 딜 아이템을 가장 많이 든 챔피언은 핵심 캐리로 계산해요</p>
+      <div id="bdRecs" class="bdRecs" aria-live="polite"></div>
+      <div class="bdToast" id="bdToast"></div>
+    </section>
+
+    <section id="results" aria-live="polite"></section>
+  </main>
+
+  <footer class="muted">데이터: Community Dragon · 팬 제작 도구이며 Riot Games와 관련이 없습니다.</footer>
+
+  <script src="data/sample.js"></script>
+  <script src="data/weights.js" onerror="this.remove()"></script>
+  <script src="js/bundle.js"></script>
+</body>
+</html>
