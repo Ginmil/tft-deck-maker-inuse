@@ -3,7 +3,8 @@
 name: 랭커 통계 수집
 
 on:
-  # 11/24 세트 18 고정: 매일 자동 수집은 끔 (12/1 세트 19 시작 — 시연·최종보고서는 세트 18 기준). 수동 실행만, 세트 18 경기만 집계
+  schedule:
+    - cron: '0 19 * * *'   # 매일 한국시간 새벽 4시 (UTC 19시)
   workflow_dispatch:         # Actions 탭에서 "Run workflow" 버튼으로 바로 실행
     inputs:
       max_players:
@@ -26,8 +27,6 @@ concurrency:
 
 jobs:
   collect:
-    # 11/27 사용자: 세트 19 시작(12/1) 전에 수집을 완전히 막음 — 수동 실행해도 건너뜀. 다시 쓰려면 이 줄을 지움
-    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

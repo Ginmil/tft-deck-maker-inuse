@@ -1,13 +1,10 @@
-# TFT 덱 메이커
+# TFT Deck Maker - INuse
 
-**랭커의 실제 보드로, 내 게임에 맞는 덱을.**
+**랭커의 실제 보드로, 내 게임에 맞는 덱을.** — 세트 19부터 계속 업데이트하는 버전
 
-전략적 팀 전투(TFT) 초보자가 랜덤으로 받은 상징·아이템으로도 강한 덱을 짤 수 있게 돕는 웹앱입니다.
-한국 서버 상위 랭커의 실제 경기를 모아, 시너지 숫자 계산이 아니라 **랭커가 실제로 쓴 보드**를 기준으로 덱을 추천합니다.
-
-- 사이트: https://ginmil.github.io/tft-deck-maker/
-- 대학 개인 프로젝트 (컴퓨터시스템공학과 오우찬, 2026.10 ~ 2026.12)
-- **세트 18 최종본으로 고정** — 데이터는 2026.11.24 수집분(18.7 패치 1,063경기, 18.6 패치 2,278경기)이며, 세트 19가 시작돼도 바뀌지 않습니다. 고정 시점 코드는 [`set18-final`](https://github.com/Ginmil/tft-deck-maker/tree/set18-final) 브랜치.
+- 사이트: https://ginmil.github.io/tft-deck-maker-inuse/
+- [TFT 덱 메이커](https://github.com/Ginmil/tft-deck-maker)(대학 프로젝트 최종본, 세트 18 고정)에서 이어 받은 저장소입니다. 최종 보고서·시연용 버전은 그쪽을 보세요.
+- 매일 한국 서버 상위 랭커 경기를 모아 통계를 갱신합니다(GitHub Actions). 새 세트 첫 며칠은 경기가 적어 티어표가 비어 보일 수 있습니다.
 
 ## 주요 기능
 
@@ -72,14 +69,12 @@ node test/patch-test.mjs  # 패치별 집계·예측
 node test/assign-test.mjs # 아이템 배분 (실제 랭커 데이터 회귀 포함)
 ```
 
-## 데이터 다시 수집하기 (세트 19 이후 쓰려면)
+## 데이터 갱신
 
-지금은 세트 18로 고정돼 있어 수집이 꺼져 있습니다. 다시 켜려면:
-
-1. `.github/workflows/collect.yml`, `snapshot.yml` 의 `if: ${{ false }}` 줄 삭제 (필요하면 `schedule` 다시 추가)
-2. `js/app.js` 의 `SET_FROZEN` 을 `false` 로, `tools/collect-stats.mjs` 의 `setNumber` 를 새 세트 번호로
-3. 저장소 Secret `RIOT_API_KEY` 에 라이엇 API 키 등록 (키는 코드나 커밋에 넣지 않음)
-4. 새 패치가 나오면 `data/patches.json` 에 줄 추가, 세트 데이터 형식이 바뀌면 `js/adapters/cdragon.js` 수정
+- `snapshot.yml` (매일 03:17 KST) — Community Dragon 최신 세트 데이터·아이콘 사본 갱신
+- `collect.yml` (매일 04:00 KST) — 랭커 경기 수집·집계. 저장소 Secret `RIOT_API_KEY` 필요(키는 코드나 커밋에 넣지 않음)
+- 새 패치가 나오면 `data/patches.json` 에 줄 추가, 세트 데이터 형식이 바뀌면 `js/adapters/cdragon.js` 수정
+- 집계할 세트는 `tools/collect-stats.mjs` 의 `setNumber`(지금 19)
 
 로컬에서는 `tools/config.example.json` 을 `tools/config.json` 으로 복사해 키를 넣고 `node tools/collect-stats.mjs` (Node.js 18 이상).
 

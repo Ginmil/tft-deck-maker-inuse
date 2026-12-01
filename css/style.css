@@ -1072,3 +1072,5 @@ details.tierBand > summary::-webkit-details-marker { display: none; }
 /* 구성이 판마다 다른 덱 (11/25) */
 .tierBand[data-t="L"] .thex { background: var(--line); color: var(--muted); }
 .looseNote { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; background: rgba(232,168,56,.08); border: 1px solid rgba(232,168,56,.35); color: var(--text); font-size: 13px; line-height: 1.5; }
+/* INuse 표시 */
+h1 .inuse { font-size: 11px; font-weight: 700; color: var(--gold); border: 1px solid var(--gold); border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 3px; letter-spacing: .04em; }

@@ -1,5 +1,12 @@
 # TFT 덱 메이커 — 작업 안내서 (Claude용)
 
+## ⚠ 이 저장소는 INuse 버전 (12/2 생성)
+- `Ginmil/tft-deck-maker-inuse` = 세트 19부터 계속 업데이트하는 버전, 사이트 https://ginmil.github.io/tft-deck-maker-inuse/ , 이름 "TFT Deck Maker - INuse".
+- 원본 `Ginmil/tft-deck-maker` 는 대학 최종보고서·시연용 세트 18 고정본 → **원본은 건드리지 않음**(사용자 12/2).
+- 원본 2125c44 에서 히스토리 없이 시작. 풀어 둔 것: 수집·사본 워크플로 schedule 복구(if:false 삭제), `SET_FROZEN = false`, `setNumber: 19`, patches.json 에 19.1(12/1, 날짜 확인 필요).
+- 12/2 확인: Community Dragon latest·pbe 둘 다 아직 세트 19 없음(최고 18). 어댑터는 가장 높은 세트를 자동으로 고르므로 올라오면 snapshot 워크플로가 바꿈 → 그때 세트 18 전용 처리 점검 필요: 화신 럭스 형태·`TRAIT_ADDITIONS`(18.7 수동 시너지)·`UNIT_ALIAS`(큰 나르)·일월식 히든·나무정령 식물·협곡야수 표식·게임 팀 코드 `TFTSet18`·`ITEM_ROLES`·`DA_` 접두사. 세트 19 첫 수집 전까지 weights.json 은 세트 18 그대로라 사본과 어긋날 수 있음.
+- 아래 내용은 원본(세트 18) 기준 기록.
+
 사이트 이름은 11/17 "롤토체스 덱 메이커" → **"TFT 덱 메이커"**(사용자: 롤토체스는 별명, 정식 명칭은 전략적 팀 전투(TFT)). 헤더 아래 "전략적 팀 전투 · 세트 18".
 
 오우찬(GitHub: Ginmil)의 대학 프로젝트. 2026년 11월 말 **시연** 예정.

@@ -36,7 +36,7 @@ const cfg = {
   maxPlayers: 200,       // 경기를 가져올 플레이어 수
   matchesPerPlayer: 20,  // 플레이어당 최근 경기 수
   queueId: 1100,         // 1100 = 랭크 게임
-  setNumber: 18,         // 11/24 세트 18 고정 (12/1 세트 19 경기는 집계하지 않음)
+  setNumber: 19,         // INuse: 세트 19 경기만 집계
   keepDays: 14,          // 캐시에 쌓인 경기 중 최근 며칠 치까지 집계에 쓸지 (이번 패치 경기는 날마다 쌓여서 표본이 커짐)
   requestIntervalMs: 1250, // 개발 키 제한(2분에 100회)을 넘지 않도록 요청 간격
   ...fileCfg,
