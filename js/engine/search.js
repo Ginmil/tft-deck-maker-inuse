@@ -691,7 +691,7 @@ export function assignItems(data, { board, inventory, carryIdx = null, carries =
       const es = data.emblemStats?.[t];
       const shareOf = u => {
         if (!es || es.total < 30) return 0;
-        const k = /lux/i.test(u.champ.id) ? 'da_lux18_base' : u.champ.id.toLowerCase();
+        const k = /^da_lux18/i.test(u.champ.id) ? 'da_lux18_base' : u.champ.id.toLowerCase();
         const r = (es.holders[k] || 0) / es.total;
         return r >= 0.05 ? r : 0;
       };
@@ -745,7 +745,7 @@ export function assignItems(data, { board, inventory, carryIdx = null, carries =
       const es = data.emblemStats?.[em.trait];
       if (!es || es.total < 30) continue;
       const h = units.filter(u => !u.champ.traits.includes(em.trait) && u.free - (reserved.get(u) || 0) > 0)
-        .map(u => ({ u, r: (es.holders[/lux/i.test(u.champ.id) ? 'da_lux18_base' : u.champ.id.toLowerCase()] || 0) / es.total }))
+        .map(u => ({ u, r: (es.holders[/^da_lux18/i.test(u.champ.id) ? 'da_lux18_base' : u.champ.id.toLowerCase()] || 0) / es.total }))
         .sort((a, b) => b.r - a.r)[0];
       if (h && h.r >= 0.15) { reserved.set(h.u, (reserved.get(h.u) || 0) + 1); (h.u.planEm ||= []).push(em.trait); }
     }

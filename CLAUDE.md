@@ -5,6 +5,7 @@
 - 원본 `Ginmil/tft-deck-maker` 는 대학 최종보고서·시연용 세트 18 고정본 → **원본은 건드리지 않음**(사용자 12/2).
 - 원본 2125c44 에서 히스토리 없이 시작. 풀어 둔 것: 수집·사본 워크플로 schedule 복구(if:false 삭제), `SET_FROZEN = false`, `setNumber: 19`, patches.json 에 19.1(12/1, 날짜 확인 필요).
 - 12/2 확인: Community Dragon latest·pbe 둘 다 아직 세트 19 없음(최고 18). 어댑터는 가장 높은 세트를 자동으로 고르므로 올라오면 snapshot 워크플로가 바꿈 → 그때 세트 18 전용 처리 점검 필요: 화신 럭스 형태·`TRAIT_ADDITIONS`(18.7 수동 시너지)·`UNIT_ALIAS`(큰 나르)·일월식 히든·나무정령 식물·협곡야수 표식·게임 팀 코드 `TFTSet18`·`ITEM_ROLES`·`DA_` 접두사. 세트 19 첫 수집 전까지 weights.json 은 세트 18 그대로라 사본과 어긋날 수 있음.
+- 12/2 점검: 세트 18 전용 코드는 대부분 id 로 걸려 있어 세트 19에선 그냥 안 쓰임(일월식 `DA_18_Solar/Lunar`, 협곡야수 `/Riftbeast/`, `TRAIT_ADDITIONS`, `UNIT_ALIAS`). 럭스 통계 키 정규식만 `/lux/` → `/^da_lux18/` 로 좁힘(세트 19 다른 럭스가 da_lux18_base 로 묶이지 않게). 게임 팀 코드(`planner-codes.mjs`)는 사본의 set.key 로 자동. 앱은 weights.setNumber ≠ 세트 번호면 통계를 안 씀(메타 덱·티어 비어 보임), 수집은 그 세트 경기가 0이면 오류로 끝나 weights 를 덮어쓰지 않음 → 세트 19 사본이 먼저 바뀌어도 깨지진 않음.
 - 아래 내용은 원본(세트 18) 기준 기록.
 
 사이트 이름은 11/17 "롤토체스 덱 메이커" → **"TFT 덱 메이커"**(사용자: 롤토체스는 별명, 정식 명칭은 전략적 팀 전투(TFT)). 헤더 아래 "전략적 팀 전투 · 세트 18".

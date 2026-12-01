@@ -751,7 +751,7 @@ function buildRow(b, overall = false) {
 const THIEF_SHOW = 0.07, THIEF_MIN_GAMES = 20;
 function unitStatFor(c) {
   const us = state.data?.unitStats; if (!us || !c) return null;
-  return us[c.id.toLowerCase()] || (c.weights && c.base && /lux/i.test(c.id) ? us.da_lux18_base : null);
+  return us[c.id.toLowerCase()] || (c.weights && c.base && /^da_lux18/i.test(c.id) ? us.da_lux18_base : null);
 }
 function itemHabitHtml(c, compact = false) {
   const st = unitStatFor(c); if (!st || st.games < 30) return '';
@@ -1259,7 +1259,7 @@ function isValueDeck(team, m, ev) {
  */
 function fixCarry(x) {
   const st = id => state.data.unitStats?.[id.toLowerCase()];
-  const rate = c => st(c.id)?.carryRate ?? (/lux/i.test(c.id) ? st('da_lux18_base')?.carryRate : null) ?? 0.5;
+  const rate = c => st(c.id)?.carryRate ?? (/^da_lux18/i.test(c.id) ? st('da_lux18_base')?.carryRate : null) ?? 0.5;
   const carry = carryOfDeck(x); if (!carry) return x;
   const units = x.m.board?.units || [];
   const items = c => (units.find(u => u.id === c.id.toLowerCase() || (c.base && st(u.id) && x.team.find(t => t.id.toLowerCase() === u.id)?.base === c.base))?.items || []).filter(i => !/Emblem/i.test(i)).length;

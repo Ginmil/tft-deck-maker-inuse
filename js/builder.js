@@ -710,7 +710,7 @@ function bdRenderPalette() {
 const ROLE = { TANK: '탱커', AP: '마법 딜러', AD: '물리 딜러', FIGHTER: '전사' };
 function tipHtml(c) {
   const { esc, traitName } = bd, data = bdData(), s = c.stats, ab = c.ability;
-  const st = data.unitStats?.[c.weights && c.base && /lux/i.test(c.id) ? 'da_lux18_base' : c.id.toLowerCase()];
+  const st = data.unitStats?.[c.weights && c.base && /^da_lux18/i.test(c.id) ? 'da_lux18_base' : c.id.toLowerCase()];
   const b = st?.builds?.find(x => x.games >= 3);
   return `<div class="th">${porImg(c)}<div><b>${esc(cleanName(c))}</b><div class="sub">${c.cost}코스트 · ${ROLE[c.role] || '—'}${c.range ? ` · 기본 공격 사거리 ${c.range}칸` : ''}</div>
       <div class="trs">${c.traits.map(t => `<span>${tbadge(t, '', true)}${esc(traitName(t))}${(c.weights?.[t] || 1) > 1 ? ' ×' + c.weights[t] : ''}</span>`).join('')}</div></div></div>

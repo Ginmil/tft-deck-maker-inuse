@@ -1292,7 +1292,7 @@ function assignItems(data, { board, inventory, carryIdx = null, carries = null }
       const es = data.emblemStats?.[t];
       const shareOf = u => {
         if (!es || es.total < 30) return 0;
-        const k = /lux/i.test(u.champ.id) ? 'da_lux18_base' : u.champ.id.toLowerCase();
+        const k = /^da_lux18/i.test(u.champ.id) ? 'da_lux18_base' : u.champ.id.toLowerCase();
         const r = (es.holders[k] || 0) / es.total;
         return r >= 0.05 ? r : 0;
       };
@@ -1346,7 +1346,7 @@ function assignItems(data, { board, inventory, carryIdx = null, carries = null }
       const es = data.emblemStats?.[em.trait];
       if (!es || es.total < 30) continue;
       const h = units.filter(u => !u.champ.traits.includes(em.trait) && u.free - (reserved.get(u) || 0) > 0)
-        .map(u => ({ u, r: (es.holders[/lux/i.test(u.champ.id) ? 'da_lux18_base' : u.champ.id.toLowerCase()] || 0) / es.total }))
+        .map(u => ({ u, r: (es.holders[/^da_lux18/i.test(u.champ.id) ? 'da_lux18_base' : u.champ.id.toLowerCase()] || 0) / es.total }))
         .sort((a, b) => b.r - a.r)[0];
       if (h && h.r >= 0.15) { reserved.set(h.u, (reserved.get(h.u) || 0) + 1); (h.u.planEm ||= []).push(em.trait); }
     }
@@ -2321,7 +2321,7 @@ function bdRenderPalette() {
 const ROLE = { TANK: '탱커', AP: '마법 딜러', AD: '물리 딜러', FIGHTER: '전사' };
 function tipHtml(c) {
   const { esc, traitName } = bd, data = bdData(), s = c.stats, ab = c.ability;
-  const st = data.unitStats?.[c.weights && c.base && /lux/i.test(c.id) ? 'da_lux18_base' : c.id.toLowerCase()];
+  const st = data.unitStats?.[c.weights && c.base && /^da_lux18/i.test(c.id) ? 'da_lux18_base' : c.id.toLowerCase()];
   const b = st?.builds?.find(x => x.games >= 3);
   return `<div class="th">${porImg(c)}<div><b>${esc(cleanName(c))}</b><div class="sub">${c.cost}코스트 · ${ROLE[c.role] || '—'}${c.range ? ` · 기본 공격 사거리 ${c.range}칸` : ''}</div>
       <div class="trs">${c.traits.map(t => `<span>${tbadge(t, '', true)}${esc(traitName(t))}${(c.weights?.[t] || 1) > 1 ? ' ×' + c.weights[t] : ''}</span>`).join('')}</div></div></div>
@@ -3118,7 +3118,7 @@ function buildRow(b, overall = false) {
 const THIEF_SHOW = 0.07, THIEF_MIN_GAMES = 20;
 function unitStatFor(c) {
   const us = state.data?.unitStats; if (!us || !c) return null;
-  return us[c.id.toLowerCase()] || (c.weights && c.base && /lux/i.test(c.id) ? us.da_lux18_base : null);
+  return us[c.id.toLowerCase()] || (c.weights && c.base && /^da_lux18/i.test(c.id) ? us.da_lux18_base : null);
 }
 function itemHabitHtml(c, compact = false) {
   const st = unitStatFor(c); if (!st || st.games < 30) return '';
@@ -3626,7 +3626,7 @@ function isValueDeck(team, m, ev) {
  */
 function fixCarry(x) {
   const st = id => state.data.unitStats?.[id.toLowerCase()];
-  const rate = c => st(c.id)?.carryRate ?? (/lux/i.test(c.id) ? st('da_lux18_base')?.carryRate : null) ?? 0.5;
+  const rate = c => st(c.id)?.carryRate ?? (/^da_lux18/i.test(c.id) ? st('da_lux18_base')?.carryRate : null) ?? 0.5;
   const carry = carryOfDeck(x); if (!carry) return x;
   const units = x.m.board?.units || [];
   const items = c => (units.find(u => u.id === c.id.toLowerCase() || (c.base && st(u.id) && x.team.find(t => t.id.toLowerCase() === u.id)?.base === c.base))?.items || []).filter(i => !/Emblem/i.test(i)).length;

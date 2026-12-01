@@ -165,7 +165,7 @@ try {
     const set = JSON.parse(fs.readFileSync(path.join(root, 'data', 'set-snapshot.json'), 'utf8')).data;
     champTraits = {}; emblemTrait = {};
     for (const c of Object.values(set.champions)) {
-      const k = (/lux/i.test(c.id) ? 'da_lux18_base' : c.id).toLowerCase(); // 경기 데이터의 럭스는 기본 럭스 하나
+      const k = (/^da_lux18/i.test(c.id) ? 'da_lux18_base' : c.id).toLowerCase(); // 경기 데이터의 럭스는 기본 럭스 하나
       (champTraits[k] ||= []).push(...c.traits.filter(t => !(champTraits[k] || []).includes(t)));
     }
     if (champTraits.da_lux18_base) champTraits.da_lux18_base = []; // 럭스 형태는 경기 데이터로 구분이 안 됨
