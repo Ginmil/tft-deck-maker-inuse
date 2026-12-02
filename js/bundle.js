@@ -2503,9 +2503,17 @@ function applyWeights() {
       }
       if (agg.total) d.emblemStats[e.trait] = agg;
     }
+    if ($('setWait')) $('setWait').hidden = true;
     $('weightLabel').textContent = `통계 가중치 사용 중 · 세트 ${w.setNumber}${w.patch?.current ? ` · ${w.patch.current} 패치` : ''} · ${w.games.toLocaleString()}명 기록 · ${w.generatedAt.slice(0, 10)}`;
   } else {
     delete d.weights; delete d.unitStats; delete d.emblemStats;
+    // 12/2 INuse: 통계는 새 세트인데 세트 데이터(Community Dragon)가 아직 옛 세트면 안내 띄우기
+    const wait = $('setWait');
+    if (wait) {
+      const ahead = w && w.setNumber > d.set.number;
+      wait.hidden = !ahead;
+      if (ahead) wait.innerHTML = `<b>세트 ${w.setNumber} 챔피언 정보를 기다리는 중이에요.</b> 랭커 경기는 세트 ${w.setNumber}로 모으고 있지만(${w.games.toLocaleString()}명 기록), 챔피언·시너지·아이템 데이터가 아직 세트 ${d.set.number} 그대로라 통계를 연결하지 못했어요. 데이터가 올라오면 자동으로 바뀌어요.`;
+    }
     $('weightLabel').textContent = !w ? '통계 가중치 없음 (기본 점수)'
       : w.setNumber !== d.set.number ? `가중치 파일이 세트 ${w.setNumber}용이라 사용 안 함`
       : '통계 가중치 꺼짐';
