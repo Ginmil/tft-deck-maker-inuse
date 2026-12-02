@@ -33,6 +33,7 @@ const cfg = {
   platform: 'kr',        // 서버: kr, jp1, na1, euw1 ...
   region: 'asia',        // 경기 조회용 지역: asia, americas, europe, sea
   tiers: ['challenger', 'grandmaster', 'master'],
+  fallbackTiers: ['DIAMOND', 'EMERALD', 'PLATINUM'], // 시즌 초 최상위 티어가 모자랄 때 (12/2)
   maxPlayers: 200,       // 경기를 가져올 플레이어 수
   matchesPerPlayer: 20,  // 플레이어당 최근 경기 수
   queueId: 1100,         // 1100 = 랭크 게임
@@ -82,6 +83,7 @@ async function riot(host, apiPath) {
 }
 
 // ---------------- 1. 상위 랭커 목록 ----------------
+const usedTiers = new Set();
 async function topPlayers() {
   const puuids = [];
   for (const tier of cfg.tiers) {
@@ -94,7 +96,21 @@ async function topPlayers() {
       if (!puuid && e.summonerId) { // 예전 응답 형식 대비
         puuid = (await riot(cfg.platform, `/tft/summoner/v1/summoners/${e.summonerId}`))?.puuid;
       }
-      if (puuid) puuids.push(puuid);
+      if (puuid) { puuids.push(puuid); usedTiers.add(tier); }
+    }
+  }
+  // 12/2 세트 19 첫날: 랭크가 초기화돼 챌린저·그마·마스터가 0명 → 다이아 I 부터 아래로 내려가며 채움
+  //  (league entries 는 한 쪽에 205명, 위 단계부터). 어느 티어에서 모았는지는 weights.playerTiers 에 남김
+  for (const tier of cfg.fallbackTiers) {
+    for (const div of ['I', 'II', 'III', 'IV']) {
+      if (puuids.length >= cfg.maxPlayers) return puuids;
+      const list = await riot(cfg.platform, `/tft/league/v1/entries/${tier}/${div}?queue=RANKED_TFT&page=1`);
+      const entries = (list || []).sort((a, b) => b.leaguePoints - a.leaguePoints);
+      if (entries.length) console.log(`${tier} ${div}: ${entries.length}명`);
+      for (const e of entries) {
+        if (puuids.length >= cfg.maxPlayers) break;
+        if (e.puuid && !puuids.includes(e.puuid)) { puuids.push(e.puuid); usedTiers.add(tier); }
+      }
     }
   }
   return puuids;
@@ -180,6 +196,7 @@ try {
   console.log(`패치별 경기: ${Object.entries(pw.counts).map(([p, n]) => `${p} ${n}판`).join(', ')} → 최신 ${pw.current}, 이전 ${pw.prev || '없음'} 가중치 ${pw.prevWeight}`);
   if (!stats.games) throw new Error('쓸 수 있는 랭크 경기가 없어요. queueId 나 서버 설정을 확인해주세요.');
   const weights = toWeights(stats);
+  if (usedTiers.size) weights.playerTiers = [...usedTiers]; // 어느 티어 플레이어 경기인지 (시즌 초엔 다이아 등)
 
   const json = JSON.stringify(weights, null, 1);
   fs.writeFileSync(path.join(root, 'data', 'weights.json'), json);
