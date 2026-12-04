@@ -131,9 +131,8 @@ for (const [c, n] of champBoards) if (n >= 50 && !champTraits.get(c).length) {
 console.log(`시너지 ${report.length}개 · 인원 맞는 비율 평균 ${(report.reduce((s, r) => s + r.match, 0) / report.length * 100).toFixed(1)}% · 90% 미만: ${weak.map(r => `${r.t} ${(r.match * 100).toFixed(0)}%`).join(', ') || '없음'}`);
 
 // ---------- 4. 시너지 단계 ----------
-// 인원 기록이 챔피언 수와 다른 시너지(K/DA 등 특수 규칙)는 기록 대신 "챔피언 + 상징 수"로 단계를 셈
-const weakSet = new Set(weak.map(r => lc(r.t)));
-const emblemsOn = (b, t) => { let em = 0; for (const u of b.units.values()) for (const it of u.items) if (emblemTrait[lc(it)] === t) em++; return em; };
+// 인원 기록이 챔피언 수보다 자주 큰 시너지(K/DA·콜라보 등)는 특수 규칙으로 표시 — 단계는 게임 화면과 같은 기록 인원 기준
+const special = new Set(weak.filter(r => r.match < 0.5).map(r => lc(r.t)));
 const traits = {};
 for (const [t, id] of traitIds) {
   const byTier = {};
@@ -142,7 +141,7 @@ for (const [t, id] of traitIds) {
     const x = b.traits[t];
     if (!x) continue;
     total = Math.max(total, x.total || 0);
-    if (x.tier > 0) (byTier[x.tier] ||= []).push(weakSet.has(t) ? emblemsOn(b, t) + [...b.units.keys()].filter(c => champTraits.get(c)?.includes(id)).length : x.n);
+    if (x.tier > 0) (byTier[x.tier] ||= []).push(x.n);
   }
   const bp = [];
   for (const tier of Object.keys(byTier).map(Number).sort((a, b) => a - b)) {
@@ -157,7 +156,8 @@ for (const [t, id] of traitIds) {
   traits[id] = {
     id, name: d?.name || id,
     breakpoints: [...new Set(bp)].sort((a, b) => a - b),
-    desc: `경기 기록으로 추정한 단계예요 (시너지 설명은 아직 없음)${total > bp.length ? ` · 단계 ${total}개 중 ${bp.length}개 확인` : ''}`,
+    desc: `경기 기록으로 추정한 단계예요 (시너지 설명은 아직 없음)${total > bp.length ? ` · 단계 ${total}개 중 ${bp.length}개 확인` : ''}${special.has(t) ? ' · 챔피언 수 말고 다른 방식으로 인원이 늘어나는 시너지라 계산이 실제와 다를 수 있어요' : ''}`,
+    ...(special.has(t) ? { special: true } : {}),
     icon: d ? img('tft-trait', d.image.full) : undefined,
   };
 }
@@ -201,16 +201,20 @@ for (const [id, n] of champBoards) {
   for (const b of boards) { const u = b.units.get(id); if (u) for (const it of u.items) { const r = itemRole.get(lc(it)); if (r in tally) tally[r]++; } }
   const role = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
   const r = role[1] >= 5 ? role[0] : 'AD';
+  const RARITY_COST = { 0: 1, 1: 2, 2: 3, 4: 4, 6: 5 };
+  const ddCost = d.cost ?? d.tier;
+  const rar = Object.entries(rarityOf[id] || {}).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const unlock = ddCost > 5; // Data Dragon 은 해금 챔피언(조건을 달성해야 상점에 나옴)을 코스트 7로 표시
   champions.push({
-    id: d.id, name: d.name, cost: d.cost ?? d.tier, traits: champTraits.get(id), base: d.name,
+    id: d.id, name: d.name, cost: unlock ? (RARITY_COST[rar] || 5) : ddCost, ...(unlock ? { unlock: true } : {}), traits: champTraits.get(id), base: d.name,
     role: r, range: r === 'TANK' ? 1 : 4, icon: img('tft-champion', d.image.full),
     ability: { name: '', desc: '' }, games: n,
   });
 }
 // 경기에 아직 안 나온 Data Dragon 챔피언도 넣음 (시너지는 모름)
 for (const d of ddChamp.values()) if (!champions.some(c => lc(c.id) === lc(d.id)) && new RegExp(`${SET}`).test(d.id))
-  champions.push({ id: d.id, name: d.name, cost: d.cost ?? d.tier, traits: [], base: d.name, role: 'AD', range: 4, icon: img('tft-champion', d.image.full), ability: { name: '', desc: '' }, games: 0 });
-for (const c of champions.filter(c => c.cost > 5)) console.log(`코스트 ${c.cost} ${c.name}: 경기 rarity ${JSON.stringify(rarityOf[lc(c.id)] || rarityOf[[...champBoards.keys()].find(k => findDD(k)?.id === c.id)] || {})}`);
+  champions.push({ id: d.id, name: d.name, cost: Math.min(5, d.cost ?? d.tier), ...((d.cost ?? d.tier) > 5 ? { unlock: true } : {}), traits: [], base: d.name, role: 'AD', range: 4, icon: img('tft-champion', d.image.full), ability: { name: '', desc: '' }, games: 0 });
+for (const c of champions.filter(c => c.unlock)) console.log(`해금 ${c.cost}코 ${c.name}: 경기 rarity ${JSON.stringify(rarityOf[lc(c.id)] || rarityOf[[...champBoards.keys()].find(k => findDD(k)?.id === c.id)] || {})}`);
 if (unmatched.length) console.log(`Data Dragon 에 없는 경기 챔피언: ${unmatched.join(', ')}`);
 champions.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, 'ko'));
 // 챔피언 id 는 경기 기록 표기와 같게(대소문자) — 앱은 소문자로 비교

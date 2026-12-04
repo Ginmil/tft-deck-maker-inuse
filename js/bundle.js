@@ -3283,7 +3283,7 @@ function renderBuilds() {
     for (const c of list) { const k = c.base || c.id; if (c.base && seen.has(k)) continue; seen.add(k); champs.push(c); } // 럭스 형태는 하나로
     for (const cost of [1, 2, 3, 4, 5, 6, 7]) {
       const xs = champs.filter(c => c.cost === cost).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
-      if (xs.length) groups.push([`${cost}코스트`, xs.map(c => { const u = unitStatFor(c); return tile('champ', c.id, hexPor(c), c.base ? c.name.replace(/\s*\(.*\)$/, '') : c.name, c.traits.map(traitName).map(esc).join(' · '), u ? `<span class="sc"><b>${u.avgPlace}</b><span>${u.games.toLocaleString()}판</span></span>` : ''); })]);
+      if (xs.length) groups.push([`${cost}코스트`, xs.map(c => { const u = unitStatFor(c); return tile('champ', c.id, hexPor(c), (c.base ? c.name.replace(/\s*\(.*\)$/, '') : c.name) + (c.unlock ? ' 🔓' : ''), c.traits.map(traitName).map(esc).join(' · '), u ? `<span class="sc"><b>${u.avgPlace}</b><span>${u.games.toLocaleString()}판</span></span>` : ''); })]);
     }
     if (!dexSel || !champs.some(c => c.id === dexSel)) dexSel = champs[0]?.id || null;
   } else if (dexKind === 'item') {
@@ -3345,7 +3345,7 @@ function dexChampHtml(c) {
   if (!c) return '';
   const d = state.data, u = unitStatFor(c), base = c.base || c.id;
   const same = d.champions.filter(x => (x.base || x.id) === base), forms = same.length > 1 ? same.filter(x => x.name !== base) : [];
-  const head = `<div class="dTop">${hexPor(c)}<div><h2>${esc(base)}</h2><p>${c.cost}코스트 · ${roleKo[c.role] || ''}${c.ability?.name ? ` · 스킬 ${esc(c.ability.name)}` : ''}${c.stats?.mana ? ` · 마나 ${c.stats.startMana ?? 0}/${c.stats.mana}` : ''}</p></div></div>
+  const head = `<div class="dTop">${hexPor(c)}<div><h2>${esc(base)}</h2><p>${c.cost}코스트${c.unlock ? ' · 해금 챔피언(조건을 달성하면 상점에 나옴)' : ''} · ${roleKo[c.role] || ''}${c.ability?.name ? ` · 스킬 ${esc(c.ability.name)}` : ''}${c.stats?.mana ? ` · 마나 ${c.stats.startMana ?? 0}/${c.stats.mana}` : ''}</p></div></div>
     <div class="dexTraits">${c.traits.map(traitLink).join('')}</div>
     ${forms.length ? `<p class="muted small">형태: ${forms.map(f => esc(f.name)).join(', ')} — 랭커 기록에는 형태 구분 없이 하나로 남아요</p>` : ''}`;
   if (!u) return head + '<div class="empty">랭커 기록이 없어요.</div>';
