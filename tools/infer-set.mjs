@@ -38,6 +38,7 @@ console.log(`Data Dragon ${V}: 챔피언 ${Object.keys(dd.champ).length} · 시�
 // ---------- 2. 경기 기록 ----------
 const cacheDir = path.join(here, 'cache');
 const boards = [];
+const rarityOf = {}; // 챔피언 → 경기 기록 rarity 분포 (해금 챔피언 코스트 확인용)
 for (const f of fs.existsSync(cacheDir) ? fs.readdirSync(cacheDir) : []) {
   if (!f.endsWith('.json')) continue;
   let m; try { m = JSON.parse(fs.readFileSync(path.join(cacheDir, f), 'utf8')); } catch { continue; }
@@ -49,6 +50,7 @@ for (const f of fs.existsSync(cacheDir) ? fs.readdirSync(cacheDir) : []) {
       const id = lc(u.character_id);
       const prev = units.get(id);
       units.set(id, { items: [...(prev?.items || []), ...(u.itemNames || [])] });
+      ((rarityOf[id] ||= {})[u.rarity] = (rarityOf[id][u.rarity] || 0) + 1);
     }
     const traits = {};
     for (const t of p.traits || []) traits[lc(t.name)] = { n: t.num_units, tier: t.tier_current, total: t.tier_total, name: t.name };
@@ -83,7 +85,7 @@ for (const t of traitIds.keys()) {
   // 후보: 그 챔피언이 있는 판의 97% 이상에서 이 시너지가 기록됨
   let cand = [...champBoards.keys()].filter(c => champBoards.get(c) >= 5 && boards.filter(b => b.units.has(c) && b.traits[t]?.n > 0).length / champBoards.get(c) >= 0.97);
   // 늘 같이 쓰는 챔피언(가짜 후보) 거르기: C 를 빼고 센 인원보다 실제가 평균 1 많아야 진짜
-  for (let round = 0; round < 6 && cand.length; round++) {
+  for (let round = 0; round < 40 && cand.length; round++) {
     const score = cand.map(c => {
       let sum = 0, n = 0;
       for (const b of boards) if (b.units.has(c)) { sum += residual(b, t) - cand.filter(o => o !== c && b.units.has(o)).length; n++; }
@@ -101,6 +103,12 @@ for (const t of traitIds.keys()) {
 }
 const weak = report.filter(r => r.seen >= 20 && r.match < 0.9);
 // 진단: 인원이 안 맞는 시너지마다 (실제 − 계산) 분포와, 어긋난 판에 자주 있는 챔피언
+for (const [c, n] of champBoards) if (!champTraits.get(c).length) {
+  const base = c.replace(/^da_(19_)?/, '').replace(/19.*$/, '');
+  const own = [...traitIds.keys()].filter(t => t.replace(/^da_(19_)?/, '').startsWith(base));
+  const best = own.map(t => [t, boards.filter(b => b.units.has(c) && b.traits[t]).length]).sort((a, b) => b[1] - a[1])[0];
+  if (best?.[1] > n * 0.3) { champTraits.get(c).push(traitIds.get(best[0])); console.log(`형태 챔피언 ${c}: 고유 시너지 ${traitIds.get(best[0])} (${(best[1] / n * 100).toFixed(0)}%)`); }
+}
 for (const r of weak) {
   const t = lc(r.t), cand = [...champTraits.keys()].filter(c => champTraits.get(c).includes(r.t));
   const diff = {}, withChamp = new Map();
@@ -123,6 +131,9 @@ for (const [c, n] of champBoards) if (n >= 50 && !champTraits.get(c).length) {
 console.log(`시너지 ${report.length}개 · 인원 맞는 비율 평균 ${(report.reduce((s, r) => s + r.match, 0) / report.length * 100).toFixed(1)}% · 90% 미만: ${weak.map(r => `${r.t} ${(r.match * 100).toFixed(0)}%`).join(', ') || '없음'}`);
 
 // ---------- 4. 시너지 단계 ----------
+// 인원 기록이 챔피언 수와 다른 시너지(K/DA 등 특수 규칙)는 기록 대신 "챔피언 + 상징 수"로 단계를 셈
+const weakSet = new Set(weak.map(r => lc(r.t)));
+const emblemsOn = (b, t) => { let em = 0; for (const u of b.units.values()) for (const it of u.items) if (emblemTrait[lc(it)] === t) em++; return em; };
 const traits = {};
 for (const [t, id] of traitIds) {
   const byTier = {};
@@ -131,7 +142,7 @@ for (const [t, id] of traitIds) {
     const x = b.traits[t];
     if (!x) continue;
     total = Math.max(total, x.total || 0);
-    if (x.tier > 0) (byTier[x.tier] ||= []).push(x.n);
+    if (x.tier > 0) (byTier[x.tier] ||= []).push(weakSet.has(t) ? emblemsOn(b, t) + [...b.units.keys()].filter(c => champTraits.get(c)?.includes(id)).length : x.n);
   }
   const bp = [];
   for (const tier of Object.keys(byTier).map(Number).sort((a, b) => a - b)) {
@@ -199,6 +210,7 @@ for (const [id, n] of champBoards) {
 // 경기에 아직 안 나온 Data Dragon 챔피언도 넣음 (시너지는 모름)
 for (const d of ddChamp.values()) if (!champions.some(c => lc(c.id) === lc(d.id)) && new RegExp(`${SET}`).test(d.id))
   champions.push({ id: d.id, name: d.name, cost: d.cost ?? d.tier, traits: [], base: d.name, role: 'AD', range: 4, icon: img('tft-champion', d.image.full), ability: { name: '', desc: '' }, games: 0 });
+for (const c of champions.filter(c => c.cost > 5)) console.log(`코스트 ${c.cost} ${c.name}: 경기 rarity ${JSON.stringify(rarityOf[lc(c.id)] || rarityOf[[...champBoards.keys()].find(k => findDD(k)?.id === c.id)] || {})}`);
 if (unmatched.length) console.log(`Data Dragon 에 없는 경기 챔피언: ${unmatched.join(', ')}`);
 champions.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, 'ko'));
 // 챔피언 id 는 경기 기록 표기와 같게(대소문자) — 앱은 소문자로 비교
