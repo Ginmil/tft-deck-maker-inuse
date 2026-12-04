@@ -1363,7 +1363,10 @@ function realBoardTeam(m, byLower) {
   for (const u of b.units) {
     const c = byLower.get(u.id);
     if (!c || bases.has(c.base || c.id)) continue;
-    bases.add(c.base || c.id); team.push(c);
+    bases.add(c.base || c.id);
+    // 12/4 세트 19 K/DA: 별 개수로 세는 시너지는 그 판의 실제 별(3성 리롤 덱은 3)
+    const sc = c.traits.filter(t => d.traits[t]?.starCount);
+    team.push(sc.length && u.star ? { ...c, weights: { ...c.weights, ...Object.fromEntries(sc.map(t => [t, u.star])) } } : c);
     info[c.id] = coreById.get(u.id) || { id: u.id, rate: 0, star3: 0 };
     // 상징: 이 덱에서 30% 이상 쓴 상징은 그대로, 드문 상징은 일단 후보로 (아래에서 시너지 단계에 꼭 필요한 것만 남김)
     for (const it of u.items || []) {

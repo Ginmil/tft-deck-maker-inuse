@@ -49,7 +49,7 @@ for (const f of fs.existsSync(cacheDir) ? fs.readdirSync(cacheDir) : []) {
     for (const u of p.units || []) {
       const id = lc(u.character_id);
       const prev = units.get(id);
-      units.set(id, { items: [...(prev?.items || []), ...(u.itemNames || [])] });
+      units.set(id, { items: [...(prev?.items || []), ...(u.itemNames || [])], star: Math.max(prev?.star || 0, u.tier || 1) });
       ((rarityOf[id] ||= {})[u.rarity] = (rarityOf[id][u.rarity] || 0) + 1);
     }
     const traits = {};
@@ -131,8 +131,17 @@ for (const [c, n] of champBoards) if (n >= 50 && !champTraits.get(c).length) {
 console.log(`시너지 ${report.length}개 · 인원 맞는 비율 평균 ${(report.reduce((s, r) => s + r.match, 0) / report.length * 100).toFixed(1)}% · 90% 미만: ${weak.map(r => `${r.t} ${(r.match * 100).toFixed(0)}%`).join(', ') || '없음'}`);
 
 // ---------- 4. 시너지 단계 ----------
-// 인원 기록이 챔피언 수보다 자주 큰 시너지(K/DA·콜라보 등)는 특수 규칙으로 표시 — 단계는 게임 화면과 같은 기록 인원 기준
-const special = new Set(weak.filter(r => r.match < 0.5).map(r => lc(r.t)));
+// 별 개수로 세는 시너지(12/4 사용자: K/DA 는 별마다 +1 — 2성 레오나 + 1성 이블린 = K/DA 3): 인원 − 상징 = 후보 챔피언 별 합이면 starCount
+const starCount = new Set();
+for (const r of weak) {
+  const t = lc(r.t), cand = [...champTraits.keys()].filter(c => champTraits.get(c).includes(r.t));
+  let ok = 0, seen = 0;
+  for (const b of boards) if (b.traits[t]) { seen++; if (residual(b, t) === cand.reduce((s, c) => s + (b.units.get(c)?.star || 0), 0)) ok++; }
+  console.log(`별 합 검증 ${r.t}: ${(ok / seen * 100).toFixed(1)}% (${seen}판)`);
+  if (seen >= 20 && ok / seen >= 0.9) starCount.add(t);
+}
+// 그래도 안 맞는 시너지(콜라보 — 판마다 랜덤)는 특수 규칙으로 표시 — 단계는 게임 화면과 같은 기록 인원 기준
+const special = new Set(weak.filter(r => r.match < 0.5 && !starCount.has(lc(r.t))).map(r => lc(r.t)));
 const traits = {};
 for (const [t, id] of traitIds) {
   const byTier = {};
@@ -158,6 +167,7 @@ for (const [t, id] of traitIds) {
     breakpoints: [...new Set(bp)].sort((a, b) => a - b),
     desc: `경기 기록으로 추정한 단계예요 (시너지 설명은 아직 없음)${total > bp.length ? ` · 단계 ${total}개 중 ${bp.length}개 확인` : ''}${special.has(t) ? ' · 챔피언 수 말고 다른 방식으로 인원이 늘어나는 시너지라 계산이 실제와 다를 수 있어요' : ''}`,
     ...(special.has(t) ? { special: true } : {}),
+    ...(starCount.has(t) ? { starCount: true, desc: '챔피언 별 개수로 세는 시너지예요 (2성 1명 = 2). 단계는 경기 기록으로 추정 — 덱 계산은 보통 2성 기준' } : {}),
     icon: d ? img('tft-trait', d.image.full) : undefined,
   };
 }
@@ -209,6 +219,7 @@ for (const [id, n] of champBoards) {
     id: d.id, name: d.name, cost: unlock ? (RARITY_COST[rar] || 5) : ddCost, ...(unlock ? { unlock: true } : {}), traits: champTraits.get(id), base: d.name,
     role: r, range: r === 'TANK' ? 1 : 4, icon: img('tft-champion', d.image.full),
     ability: { name: '', desc: '' }, games: n,
+    ...(champTraits.get(id).some(t => starCount.has(lc(t))) ? { weights: Object.fromEntries(champTraits.get(id).filter(t => starCount.has(lc(t))).map(t => [t, 2])) } : {}),
   });
 }
 // 경기에 아직 안 나온 Data Dragon 챔피언도 넣음 (시너지는 모름)

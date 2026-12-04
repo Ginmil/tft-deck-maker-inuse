@@ -58,7 +58,7 @@ function bdTraitCounts() {
   for (const u of Object.values(bdState.cells)) {
     const c = bdChamp(u.id); if (!c) continue;
     const k = champKey(c); if (seen.has(k)) continue; seen.add(k);
-    for (const t of c.traits) n[t] = (n[t] || 0) + (c.weights?.[t] ?? 1);
+    for (const t of c.traits) n[t] = (n[t] || 0) + (data.traits[t]?.starCount ? (u.star || 2) : (c.weights?.[t] ?? 1)); // K/DA 는 별 개수
     for (const it of u.items) {
       const e = data.emblems.find(e => e.id === it);
       if (e && !c.traits.includes(e.trait)) n[e.trait] = (n[e.trait] || 0) + 1;
