@@ -2413,6 +2413,9 @@ async function loadFromUrl(url) {
   try {
     const raw = await fetchRaw(url);
     store.set(URL_KEY, url);
+    // 12/4 INuse: Community Dragon 에 아직 없는 새 세트를 사본(경기 기록으로 만든 추정본)이 갖고 있으면 사본을 씀
+    const newest = Math.max(...listSets(raw).map(s => Number(s.number) || 0));
+    if (await snapshotIsNewer({ set: { number: newest } }) && await loadSnapshot(`Community Dragon 에 아직 세트 ${newest + 1} 데이터가 없어 경기 기록으로 만든 데이터를 쓰고 있어요`)) return;
     useRaw(raw, `불러옴: ${url}`);
   } catch (e) {
     const msg = e.name === 'TimeoutError' ? '데이터 서버가 응답하지 않아요'
@@ -2423,6 +2426,18 @@ async function loadFromUrl(url) {
   } finally {
     $('btnFetch').disabled = false;
   }
+}
+
+/** 사본의 세트가 지금 데이터보다 새것인지 (세트 번호가 크거나, 같은 세트의 추정본이 다시 만들어졌으면) */
+async function snapshotIsNewer(current = state.data) {
+  try {
+    const snap = await (await fetch('data/set-snapshot.json', { cache: 'no-cache', signal: AbortSignal.timeout(15000) })).json();
+    if (snap.adapterVersion !== ADAPTER_VERSION || !snap.data?.set) return false;
+    const a = snap.data, b = current;
+    if (!b?.set) return true;
+    return a.set.number > b.set.number || (a.set.number === b.set.number && a.source !== b.source)
+      || (a.source === 'inferred' && a.inferred?.at !== b.inferred?.at);
+  } catch { return false; }
 }
 
 /** data/set-snapshot.json (매일 GitHub Actions 가 만드는 세트 데이터 사본) 사용. 성공하면 true */
@@ -2503,7 +2518,12 @@ function applyWeights() {
       }
       if (agg.total) d.emblemStats[e.trait] = agg;
     }
-    if ($('setWait')) $('setWait').hidden = true;
+    if ($('setWait')) {
+      // 12/4 B안: 경기 기록으로 만든 임시 세트 데이터면 알림
+      const inf = d.source === 'inferred';
+      $('setWait').hidden = !inf;
+      if (inf) $('setWait').innerHTML = `<b>세트 ${d.set.number} 임시 데이터예요.</b> Community Dragon 에 아직 세트 ${d.set.number} 가 없어서, 라이엇 공식 데이터(이름·그림)와 랭커 경기 ${(d.inferred?.boards || 0).toLocaleString()}개 보드로 챔피언 시너지와 단계를 추정했어요. 시너지·스킬 설명과 일부 아이템 조합식은 아직 없어요. Community Dragon 에 올라오면 자동으로 바뀌어요.`;
+    }
     $('weightLabel').textContent = `통계 가중치 사용 중 · 세트 ${w.setNumber}${w.patch?.current ? ` · ${w.patch.current} 패치` : ''} · ${w.games.toLocaleString()}명 기록 · ${w.generatedAt.slice(0, 10)}`;
   } else {
     delete d.weights; delete d.unitStats; delete d.emblemStats;
@@ -4575,6 +4595,8 @@ if (cached) {
     setStatus('지난번에 불러온 데이터를 쓰고 있어요. 새 패치가 나오면 "불러오기"를 다시 누르세요.');
     $('databar').open = false;
   } catch { /* 캐시 손상 시 무시 */ }
+  // 12/4 INuse: 저장소 사본이 더 새 세트(또는 경기 기록으로 만든 추정본이 갱신됨)면 사본으로 바꿈
+  snapshotIsNewer().then(newer => { if (newer) loadSnapshot('새 세트 데이터로 바꿨어요'); });
 } else {
   // 처음 방문: 큰 원본(수십 MB) 대신 저장소의 사본(수백 KB)으로 빠르게 시작, 사본이 없으면 원본
   setStatus('데이터를 받는 중이에요…');

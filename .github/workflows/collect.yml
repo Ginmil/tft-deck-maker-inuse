@@ -51,11 +51,23 @@ jobs:
           AGGREGATE_ONLY: ${{ inputs.aggregate_only && '1' || '0' }}
         run: node tools/collect-stats.mjs
 
+      # 12/4 B안: Community Dragon 에 새 세트가 없으면 Data Dragon + 경기 기록으로 세트 데이터를 만들고, 그 데이터로 다시 집계
+      - name: 세트 데이터 추정 (Community Dragon 대신)
+        id: infer
+        continue-on-error: true
+        run: node tools/infer-set.mjs
+
+      - name: 추정 데이터로 다시 집계
+        if: steps.infer.outcome == 'success'
+        env:
+          AGGREGATE_ONLY: '1'
+        run: node tools/collect-stats.mjs
+
       - name: 결과 커밋
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
-          git add data/weights.json data/weights.js
+          git add data/weights.json data/weights.js data/set-inferred.json data/set-snapshot.json data/icons
           git diff --cached --quiet && echo "변경 없음" && exit 0
           git commit -m "통계 갱신: $(date -u +'%Y-%m-%d')"
           git pull --rebase -q origin main
