@@ -100,6 +100,26 @@ for (const t of traitIds.keys()) {
   report.push({ t: traitIds.get(t), champs: cand.length, match: seen ? exact / seen : 1, seen });
 }
 const weak = report.filter(r => r.seen >= 20 && r.match < 0.9);
+// 진단: 인원이 안 맞는 시너지마다 (실제 − 계산) 분포와, 어긋난 판에 자주 있는 챔피언
+for (const r of weak) {
+  const t = lc(r.t), cand = [...champTraits.keys()].filter(c => champTraits.get(c).includes(r.t));
+  const diff = {}, withChamp = new Map();
+  let bad = 0;
+  for (const b of boards) {
+    if (!b.traits[t]) continue;
+    const d = residual(b, t) - cand.filter(c => b.units.has(c)).length;
+    diff[d] = (diff[d] || 0) + 1;
+    if (d !== 0) { bad++; for (const c of b.units.keys()) withChamp.set(c, (withChamp.get(c) || 0) + 1); }
+  }
+  const top = [...withChamp].map(([c, n]) => [c, n / bad, n / champBoards.get(c)]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  console.log(`진단 ${r.t}: 후보 [${cand.join(',')}] 차이 ${JSON.stringify(diff)} · 어긋난 판에 자주: ${top.map(([c, a, b2]) => `${c} ${(a * 100).toFixed(0)}%(그 챔피언 판의 ${(b2 * 100).toFixed(0)}%)`).join(', ')}`);
+}
+// 진단: 시너지 기록이 아예 안 잡히는 챔피언(세라핀 등) — 그 챔피언이 있는 판에 자주 나오는 시너지
+for (const [c, n] of champBoards) if (n >= 50 && !champTraits.get(c).length) {
+  const tc = {};
+  for (const b of boards) if (b.units.has(c)) for (const t of Object.keys(b.traits)) tc[t] = (tc[t] || 0) + 1;
+  console.log(`진단 시너지 없음 ${c}: ` + Object.entries(tc).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t, k]) => `${traitIds.get(t)} ${(k / n * 100).toFixed(0)}%`).join(', '));
+}
 console.log(`시너지 ${report.length}개 · 인원 맞는 비율 평균 ${(report.reduce((s, r) => s + r.match, 0) / report.length * 100).toFixed(1)}% · 90% 미만: ${weak.map(r => `${r.t} ${(r.match * 100).toFixed(0)}%`).join(', ') || '없음'}`);
 
 // ---------- 4. 시너지 단계 ----------
