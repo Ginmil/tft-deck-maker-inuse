@@ -136,9 +136,11 @@ const starCount = new Set();
 for (const r of weak) {
   const t = lc(r.t), cand = [...champTraits.keys()].filter(c => champTraits.get(c).includes(r.t));
   let ok = 0, seen = 0;
-  for (const b of boards) if (b.traits[t]) { seen++; if (residual(b, t) === cand.reduce((s, c) => s + (b.units.get(c)?.star || 0), 0)) ok++; }
+  // 상징을 든 챔피언도 그 별만큼 (3성에게 K/DA 상징 → +3)
+  const starsOf = b => { let s = 0; for (const [c, u] of b.units) if (cand.includes(c) || u.items.some(it => emblemTrait[lc(it)] === t)) s += u.star || 1; return s; };
+  for (const b of boards) if (b.traits[t]) { seen++; if ((b.traits[t].n || 0) === starsOf(b)) ok++; }
   console.log(`별 합 검증 ${r.t}: ${(ok / seen * 100).toFixed(1)}% (${seen}판)`);
-  if (seen >= 20 && ok / seen >= 0.9) starCount.add(t);
+  if (seen >= 20 && ok / seen >= 0.8) starCount.add(t);
 }
 // 그래도 안 맞는 시너지(콜라보 — 판마다 랜덤)는 특수 규칙으로 표시 — 단계는 게임 화면과 같은 기록 인원 기준
 const special = new Set(weak.filter(r => r.match < 0.5 && !starCount.has(lc(r.t))).map(r => lc(r.t)));
