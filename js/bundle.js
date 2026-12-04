@@ -512,8 +512,9 @@ function evaluateTeam(team, data, opts = {}) {
   const assignment = assignEmblems(team, emblems, partial ? {} : { data, coreId: core?.carry });
   const applied = {};
   for (const a of assignment) if (a.holder) {
-    counts[a.trait] = (counts[a.trait] || 0) + 1;
-    applied[a.trait] = (applied[a.trait] || 0) + 1;
+    const k = data.traits[a.trait]?.starCount ? 2 : 1; // 별로 세는 시너지(K/DA)는 상징 든 챔피언도 2성 기준 2
+    counts[a.trait] = (counts[a.trait] || 0) + k;
+    applied[a.trait] = (applied[a.trait] || 0) + k;
   }
   for (const [t, k] of Object.entries(bonus)) if (k > 0) counts[t] = (counts[t] || 0) + k;
   // 낭비된 상징: 상징을 빼도 같은 단계라면 그 상징은 쓸모가 없음 (예: 이미 6인데 상징으로 7 → 7단계 없음)
@@ -1672,7 +1673,7 @@ function bdTraitCounts() {
     for (const t of c.traits) n[t] = (n[t] || 0) + (data.traits[t]?.starCount ? (u.star || 2) : (c.weights?.[t] ?? 1)); // K/DA 는 별 개수
     for (const it of u.items) {
       const e = data.emblems.find(e => e.id === it);
-      if (e && !c.traits.includes(e.trait)) n[e.trait] = (n[e.trait] || 0) + 1;
+      if (e && !c.traits.includes(e.trait)) n[e.trait] = (n[e.trait] || 0) + (data.traits[e.trait]?.starCount ? (u.star || 2) : 1);
     }
   }
   // 증강으로 얻은 인원 (랭커 실제 보드를 열 때 따라옴 — 나무정령 럭스 9나무정령 = 챔피언·상징 8 + 증강 1)

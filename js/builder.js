@@ -61,7 +61,7 @@ function bdTraitCounts() {
     for (const t of c.traits) n[t] = (n[t] || 0) + (data.traits[t]?.starCount ? (u.star || 2) : (c.weights?.[t] ?? 1)); // K/DA 는 별 개수
     for (const it of u.items) {
       const e = data.emblems.find(e => e.id === it);
-      if (e && !c.traits.includes(e.trait)) n[e.trait] = (n[e.trait] || 0) + 1;
+      if (e && !c.traits.includes(e.trait)) n[e.trait] = (n[e.trait] || 0) + (data.traits[e.trait]?.starCount ? (u.star || 2) : 1);
     }
   }
   // 증강으로 얻은 인원 (랭커 실제 보드를 열 때 따라옴 — 나무정령 럭스 9나무정령 = 챔피언·상징 8 + 증강 1)
