@@ -1623,7 +1623,7 @@ function groupDecks(decks) {
 
 
 const BD_ROWS = 4, BD_COLS = 7;            // 0행 = 맨 앞줄(적과 가까운 줄), 3행 = 맨 뒷줄
-const BD_SAVE_KEY = 'tft-deck-maker:boards';
+const BD_SAVE_KEY = 'tft-deck-maker-inuse:boards'; // 원본(세트 18) 사이트와 같은 주소라 키를 따로 씀
 let bd = null;                              // ctx
 // cells[idx] = { id, star, items: [], form?: 'AD'|'AP' }, plants[idx] = 'bark'|'flower'|'guardian', inv = 남은 아이템
 const bdState = {
@@ -2377,8 +2377,19 @@ function bdToast(msg) {
 
 
 const $ = id => document.getElementById(id);
-const CACHE_KEY = `tft-deck-maker:data:v${ADAPTER_VERSION}`; // 어댑터를 고치면 버전을 올려 옛 캐시를 무시
-const URL_KEY = 'tft-deck-maker:url';
+// 12/5: 원본(세트 18 고정)과 INuse 는 같은 주소(ginmil.github.io)라 localStorage 를 같이 씀 →
+//   INuse 가 원본 키에 세트 19 데이터를 덮어써서 원본 사이트까지 세트 19로 보였음. INuse 는 자기 키만 쓰고, 원본 키에 남긴 세트 19 캐시는 지움
+const KEY_PREFIX = 'tft-deck-maker-inuse:';
+(() => { try {
+  for (let i = localStorage.length - 1; i >= 0; i--) {
+    const k = localStorage.key(i);
+    if (!k || !k.startsWith('tft-deck-maker:data:')) continue;
+    const n = JSON.parse(localStorage.getItem(k) || 'null')?.set?.number;
+    if (n && n !== 18) localStorage.removeItem(k); // 원본 사이트 캐시 중 세트 18이 아닌 것 (INuse 가 쓴 것)
+  }
+} catch { /* 무시 */ } })();
+const CACHE_KEY = `${KEY_PREFIX}data:v${ADAPTER_VERSION}`; // 어댑터를 고치면 버전을 올려 옛 캐시를 무시
+const URL_KEY = KEY_PREFIX + 'url';
 
 const state = {
   raw: null,          // 원본 JSON (세트 전환용, 메모리에만 보관)

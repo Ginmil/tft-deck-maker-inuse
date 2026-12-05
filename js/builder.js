@@ -11,7 +11,7 @@
 import { adaptorChamp } from './engine/search.js';
 
 const BD_ROWS = 4, BD_COLS = 7;            // 0행 = 맨 앞줄(적과 가까운 줄), 3행 = 맨 뒷줄
-const BD_SAVE_KEY = 'tft-deck-maker:boards';
+const BD_SAVE_KEY = 'tft-deck-maker-inuse:boards'; // 원본(세트 18) 사이트와 같은 주소라 키를 따로 씀
 let bd = null;                              // ctx
 // cells[idx] = { id, star, items: [], form?: 'AD'|'AP' }, plants[idx] = 'bark'|'flower'|'guardian', inv = 남은 아이템
 const bdState = {
