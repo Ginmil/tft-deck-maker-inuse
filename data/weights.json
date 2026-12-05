@@ -11,7 +11,7 @@
    "19.1": 1916
   }
  },
- "generatedAt": "2026-12-04T06:31:02.519Z",
+ "generatedAt": "2026-12-05T05:00:05.684Z",
  "method": {
   "prior": 30,
   "strength": 0.35,
@@ -1040,6 +1040,23 @@
     0.047,
     0.049
    ],
+   "split": {
+    "light": {
+     "games": 5842,
+     "avgPlace": 4.44,
+     "top4": 0.502
+    },
+    "tank": {
+     "games": 523,
+     "avgPlace": 4.85,
+     "top4": 0.417
+    },
+    "dmg": {
+     "games": 21,
+     "avgPlace": 5.43,
+     "top4": 0.333
+    }
+   },
    "traitItems": {
     "DA_Jazz19": {
      "on": 5935,
@@ -1258,7 +1275,24 @@
     0.032,
     0.033,
     0.201
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 1265,
+     "avgPlace": 4.6,
+     "top4": 0.462
+    },
+    "dmg": {
+     "games": 349,
+     "avgPlace": 4.32,
+     "top4": 0.524
+    },
+    "tank": {
+     "games": 16,
+     "avgPlace": 5.06,
+     "top4": 0.375
+    }
+   }
   },
   "da_mel19": {
    "games": 4841,
@@ -1398,6 +1432,23 @@
     0.193,
     0.328
    ],
+   "split": {
+    "light": {
+     "games": 2298,
+     "avgPlace": 4.5,
+     "top4": 0.487
+    },
+    "dmg": {
+     "games": 2429,
+     "avgPlace": 4.29,
+     "top4": 0.544
+    },
+    "tank": {
+     "games": 7,
+     "avgPlace": 3.71,
+     "top4": 0.571
+    }
+   },
    "traitItems": {
     "DA_Arcanist19": {
      "on": 4626,
@@ -1643,6 +1694,18 @@
     0.06,
     0.053
    ],
+   "split": {
+    "light": {
+     "games": 2012,
+     "avgPlace": 4.66,
+     "top4": 0.45
+    },
+    "dmg": {
+     "games": 237,
+     "avgPlace": 4.72,
+     "top4": 0.447
+    }
+   },
    "traitItems": {
     "DA_Swiftstriker19": {
      "on": 1885,
@@ -1852,6 +1915,23 @@
     0.265,
     0.249
    ],
+   "split": {
+    "light": {
+     "games": 1338,
+     "avgPlace": 3.4,
+     "top4": 0.715
+    },
+    "dmg": {
+     "games": 1285,
+     "avgPlace": 2.64,
+     "top4": 0.844
+    },
+    "tank": {
+     "games": 34,
+     "avgPlace": 2.82,
+     "top4": 0.765
+    }
+   },
    "traitItems": {
     "DA_Swiftstriker19": {
      "on": 75,
@@ -2005,7 +2085,24 @@
     0.094,
     0.098,
     0.324
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 1022,
+     "avgPlace": 4,
+     "top4": 0.585
+    },
+    "tank": {
+     "games": 745,
+     "avgPlace": 3.63,
+     "top4": 0.654
+    },
+    "dmg": {
+     "games": 18,
+     "avgPlace": 4.44,
+     "top4": 0.556
+    }
+   }
   },
   "da_leona19": {
    "games": 5509,
@@ -2150,7 +2247,24 @@
     0.118,
     0.104,
     0.233
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 3493,
+     "avgPlace": 4.4,
+     "top4": 0.512
+    },
+    "tank": {
+     "games": 1716,
+     "avgPlace": 4.34,
+     "top4": 0.533
+    },
+    "dmg": {
+     "games": 27,
+     "avgPlace": 4.89,
+     "top4": 0.407
+    }
+   }
   },
   "da_nunu19": {
    "games": 1688,
@@ -2289,7 +2403,24 @@
     0.181,
     0.164,
     0.139
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 1108,
+     "avgPlace": 4.26,
+     "top4": 0.54
+    },
+    "dmg": {
+     "games": 268,
+     "avgPlace": 4.03,
+     "top4": 0.563
+    },
+    "tank": {
+     "games": 116,
+     "avgPlace": 3.91,
+     "top4": 0.543
+    }
+   }
   },
   "da_drmundo19": {
    "games": 2843,
@@ -2428,7 +2559,24 @@
     0.092,
     0.103,
     0.338
-   ]
+   ],
+   "split": {
+    "tank": {
+     "games": 1198,
+     "avgPlace": 3.48,
+     "top4": 0.66
+    },
+    "light": {
+     "games": 1529,
+     "avgPlace": 4.62,
+     "top4": 0.48
+    },
+    "dmg": {
+     "games": 18,
+     "avgPlace": 3.83,
+     "top4": 0.611
+    }
+   }
   },
   "da_zeri19": {
    "games": 1576,
@@ -2567,7 +2715,19 @@
     0.042,
     0.122,
     0.746
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 1362,
+     "avgPlace": 4.31,
+     "top4": 0.505
+    },
+    "light": {
+     "games": 202,
+     "avgPlace": 4.31,
+     "top4": 0.54
+    }
+   }
   },
   "da_sona19": {
    "games": 587,
@@ -2706,7 +2866,24 @@
     0.153,
     0.204,
     0.472
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 214,
+     "avgPlace": 2.28,
+     "top4": 0.874
+    },
+    "dmg": {
+     "games": 331,
+     "avgPlace": 2.09,
+     "top4": 0.873
+    },
+    "tank": {
+     "games": 26,
+     "avgPlace": 1.73,
+     "top4": 0.923
+    }
+   }
   },
   "da_yunara19": {
    "games": 131,
@@ -2828,7 +3005,19 @@
     0.092,
     0.038,
     0.061
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 13,
+     "avgPlace": 5.46,
+     "top4": 0.308
+    },
+    "light": {
+     "games": 118,
+     "avgPlace": 5.32,
+     "top4": 0.356
+    }
+   }
   },
   "da_kayn19": {
    "games": 578,
@@ -2973,7 +3162,19 @@
     0.036,
     0.012,
     0.04
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 535,
+     "avgPlace": 4.92,
+     "top4": 0.406
+    },
+    "dmg": {
+     "games": 28,
+     "avgPlace": 4.25,
+     "top4": 0.679
+    }
+   }
   },
   "da_katarina19": {
    "games": 146,
@@ -3109,7 +3310,19 @@
     0.027,
     0.041,
     0.082
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 127,
+     "avgPlace": 5.03,
+     "top4": 0.417
+    },
+    "dmg": {
+     "games": 16,
+     "avgPlace": 4.19,
+     "top4": 0.75
+    }
+   }
   },
   "da_nasus19": {
    "games": 2160,
@@ -3255,6 +3468,23 @@
     0.031,
     0.158
    ],
+   "split": {
+    "tank": {
+     "games": 379,
+     "avgPlace": 4.45,
+     "top4": 0.52
+    },
+    "light": {
+     "games": 1734,
+     "avgPlace": 4.4,
+     "top4": 0.516
+    },
+    "dmg": {
+     "games": 8,
+     "avgPlace": 5.13,
+     "top4": 0.25
+    }
+   },
    "traitItems": {
     "DA_Virtuosos19": {
      "on": 2034,
@@ -3477,7 +3707,19 @@
     0.079,
     0.018,
     0.033
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 787,
+     "avgPlace": 4.61,
+     "top4": 0.478
+    },
+    "dmg": {
+     "games": 42,
+     "avgPlace": 5.07,
+     "top4": 0.381
+    }
+   }
   },
   "da_swain19": {
    "games": 3979,
@@ -3623,6 +3865,23 @@
     0.059,
     0.084
    ],
+   "split": {
+    "tank": {
+     "games": 481,
+     "avgPlace": 4.64,
+     "top4": 0.484
+    },
+    "light": {
+     "games": 3320,
+     "avgPlace": 4.56,
+     "top4": 0.489
+    },
+    "dmg": {
+     "games": 16,
+     "avgPlace": 3.63,
+     "top4": 0.688
+    }
+   },
    "traitItems": {
     "DA_Arcanist19": {
      "on": 3437,
@@ -3832,6 +4091,18 @@
     0.111,
     0.802
    ],
+   "split": {
+    "dmg": {
+     "games": 1650,
+     "avgPlace": 4.51,
+     "top4": 0.508
+    },
+    "light": {
+     "games": 154,
+     "avgPlace": 4.13,
+     "top4": 0.578
+    }
+   },
    "traitItems": {
     "DA_Renegade19": {
      "on": 54,
@@ -3986,6 +4257,23 @@
     0.163,
     0.234
    ],
+   "split": {
+    "dmg": {
+     "games": 994,
+     "avgPlace": 4.08,
+     "top4": 0.593
+    },
+    "light": {
+     "games": 1285,
+     "avgPlace": 4.88,
+     "top4": 0.43
+    },
+    "tank": {
+     "games": 8,
+     "avgPlace": 3.75,
+     "top4": 0.75
+    }
+   },
    "traitItems": {
     "DA_Renegade19": {
      "on": 2130,
@@ -4207,7 +4495,24 @@
     0.098,
     0.216,
     0.464
-   ]
+   ],
+   "split": {
+    "tank": {
+     "games": 68,
+     "avgPlace": 3.78,
+     "top4": 0.632
+    },
+    "light": {
+     "games": 735,
+     "avgPlace": 4.88,
+     "top4": 0.415
+    },
+    "dmg": {
+     "games": 1360,
+     "avgPlace": 4.08,
+     "top4": 0.576
+    }
+   }
   },
   "da_twistedfate19": {
    "games": 1637,
@@ -4346,7 +4651,19 @@
     0.2,
     0.208,
     0.216
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 675,
+     "avgPlace": 3.67,
+     "top4": 0.684
+    },
+    "light": {
+     "games": 907,
+     "avgPlace": 4.3,
+     "top4": 0.542
+    }
+   }
   },
   "da_ziggs19": {
    "games": 770,
@@ -4497,7 +4814,19 @@
     0.052,
     0.078,
     0.699
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 594,
+     "avgPlace": 4.43,
+     "top4": 0.508
+    },
+    "light": {
+     "games": 170,
+     "avgPlace": 4.27,
+     "top4": 0.547
+    }
+   }
   },
   "da_kobuko19": {
    "games": 676,
@@ -4636,7 +4965,19 @@
     0.01,
     0.05,
     0.929
-   ]
+   ],
+   "split": {
+    "tank": {
+     "games": 651,
+     "avgPlace": 4.3,
+     "top4": 0.53
+    },
+    "light": {
+     "games": 22,
+     "avgPlace": 6.64,
+     "top4": 0.136
+    }
+   }
   },
   "da_seraphine19_indie": {
    "games": 1410,
@@ -4782,6 +5123,18 @@
     0.266,
     0.626
    ],
+   "split": {
+    "dmg": {
+     "games": 1241,
+     "avgPlace": 4.01,
+     "top4": 0.595
+    },
+    "light": {
+     "games": 156,
+     "avgPlace": 5.91,
+     "top4": 0.288
+    }
+   },
    "traitItems": {
     "DA_KDA19": {
      "on": 271,
@@ -4945,7 +5298,19 @@
     0.084,
     0.043,
     0.047
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 562,
+     "avgPlace": 4.43,
+     "top4": 0.5
+    },
+    "dmg": {
+     "games": 57,
+     "avgPlace": 3.79,
+     "top4": 0.684
+    }
+   }
   },
   "da_lulu19": {
    "games": 739,
@@ -5090,7 +5455,24 @@
     0.145,
     0.057,
     0.116
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 554,
+     "avgPlace": 4.51,
+     "top4": 0.496
+    },
+    "dmg": {
+     "games": 116,
+     "avgPlace": 3.64,
+     "top4": 0.664
+    },
+    "tank": {
+     "games": 4,
+     "avgPlace": 3.25,
+     "top4": 1
+    }
+   }
   },
   "da_shyvana19": {
    "games": 2266,
@@ -5235,7 +5617,24 @@
     0.039,
     0.078,
     0.71
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 465,
+     "avgPlace": 5.3,
+     "top4": 0.34
+    },
+    "tank": {
+     "games": 1755,
+     "avgPlace": 4.34,
+     "top4": 0.532
+    },
+    "dmg": {
+     "games": 8,
+     "avgPlace": 4.63,
+     "top4": 0.5
+    }
+   }
   },
   "da_teemo19": {
    "games": 575,
@@ -5374,7 +5773,24 @@
     0.094,
     0.163,
     0.471
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 351,
+     "avgPlace": 3.02,
+     "top4": 0.769
+    },
+    "light": {
+     "games": 200,
+     "avgPlace": 5.12,
+     "top4": 0.355
+    },
+    "tank": {
+     "games": 3,
+     "avgPlace": 3.67,
+     "top4": 1
+    }
+   }
   },
   "da_olaf19": {
    "games": 2163,
@@ -5520,6 +5936,23 @@
     0.006,
     0.019
    ],
+   "split": {
+    "tank": {
+     "games": 29,
+     "avgPlace": 5.79,
+     "top4": 0.207
+    },
+    "light": {
+     "games": 2095,
+     "avgPlace": 4.55,
+     "top4": 0.501
+    },
+    "dmg": {
+     "games": 22,
+     "avgPlace": 4.82,
+     "top4": 0.455
+    }
+   },
    "traitItems": {
     "DA_DemonVision19": {
      "on": 1785,
@@ -5719,7 +6152,19 @@
     0.042,
     0.011,
     0.011
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 628,
+     "avgPlace": 4.84,
+     "top4": 0.436
+    },
+    "dmg": {
+     "games": 8,
+     "avgPlace": 5.75,
+     "top4": 0.25
+    }
+   }
   },
   "da_varus19": {
    "games": 261,
@@ -5837,7 +6282,19 @@
     0.084,
     0.015,
     0.034
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 246,
+     "avgPlace": 5.06,
+     "top4": 0.411
+    },
+    "dmg": {
+     "games": 12,
+     "avgPlace": 3.92,
+     "top4": 0.667
+    }
+   }
   },
   "da_kaisa19": {
    "games": 667,
@@ -5983,6 +6440,18 @@
     0.13,
     0.256
    ],
+   "split": {
+    "light": {
+     "games": 400,
+     "avgPlace": 4.76,
+     "top4": 0.47
+    },
+    "dmg": {
+     "games": 253,
+     "avgPlace": 4.55,
+     "top4": 0.482
+    }
+   },
    "traitItems": {
     "DA_Trickshot19": {
      "on": 383,
@@ -6198,6 +6667,23 @@
     0.146,
     0.238
    ],
+   "split": {
+    "light": {
+     "games": 642,
+     "avgPlace": 4.79,
+     "top4": 0.456
+    },
+    "dmg": {
+     "games": 425,
+     "avgPlace": 4.71,
+     "top4": 0.447
+    },
+    "tank": {
+     "games": 11,
+     "avgPlace": 4.45,
+     "top4": 0.545
+    }
+   },
    "traitItems": {
     "DA_Pentakill19": {
      "on": 124,
@@ -6357,7 +6843,24 @@
     0.095,
     0.043,
     0.052
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 4573,
+     "avgPlace": 4.37,
+     "top4": 0.524
+    },
+    "tank": {
+     "games": 376,
+     "avgPlace": 4.7,
+     "top4": 0.455
+    },
+    "dmg": {
+     "games": 26,
+     "avgPlace": 4.92,
+     "top4": 0.423
+    }
+   }
   },
   "da_vi19": {
    "games": 1612,
@@ -6497,6 +7000,23 @@
     0.164,
     0.199
    ],
+   "split": {
+    "dmg": {
+     "games": 418,
+     "avgPlace": 4.1,
+     "top4": 0.56
+    },
+    "light": {
+     "games": 930,
+     "avgPlace": 4.4,
+     "top4": 0.5
+    },
+    "tank": {
+     "games": 63,
+     "avgPlace": 4.83,
+     "top4": 0.429
+    }
+   },
    "traitItems": {
     "DA_Mosher19": {
      "on": 78,
@@ -6656,7 +7176,24 @@
     0.052,
     0.061,
     0.411
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 848,
+     "avgPlace": 5.09,
+     "top4": 0.383
+    },
+    "tank": {
+     "games": 758,
+     "avgPlace": 4.02,
+     "top4": 0.604
+    },
+    "dmg": {
+     "games": 5,
+     "avgPlace": 6.2,
+     "top4": 0.2
+    }
+   }
   },
   "da_lucian19": {
    "games": 3386,
@@ -6802,6 +7339,18 @@
     0.017,
     0.02
    ],
+   "split": {
+    "light": {
+     "games": 3250,
+     "avgPlace": 4.51,
+     "top4": 0.495
+    },
+    "dmg": {
+     "games": 115,
+     "avgPlace": 4.98,
+     "top4": 0.443
+    }
+   },
    "traitItems": {
     "DA_Hitmaker19": {
      "on": 2119,
@@ -7010,7 +7559,24 @@
     0.012,
     0.071,
     0.865
-   ]
+   ],
+   "split": {
+    "tank": {
+     "games": 1436,
+     "avgPlace": 4.27,
+     "top4": 0.543
+    },
+    "light": {
+     "games": 103,
+     "avgPlace": 5.29,
+     "top4": 0.398
+    },
+    "dmg": {
+     "games": 7,
+     "avgPlace": 4.71,
+     "top4": 0.429
+    }
+   }
   },
   "da_jhin19": {
    "games": 1525,
@@ -7156,6 +7722,18 @@
     0.207,
     0.708
    ],
+   "split": {
+    "dmg": {
+     "games": 1394,
+     "avgPlace": 4.28,
+     "top4": 0.544
+    },
+    "light": {
+     "games": 125,
+     "avgPlace": 4.82,
+     "top4": 0.472
+    }
+   },
    "traitItems": {
     "DA_Hitmaker19": {
      "on": 141,
@@ -7310,7 +7888,19 @@
     0.086,
     0.111,
     0.238
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 161,
+     "avgPlace": 5.76,
+     "top4": 0.248
+    },
+    "dmg": {
+     "games": 83,
+     "avgPlace": 5.23,
+     "top4": 0.434
+    }
+   }
   },
   "da_braum19": {
    "games": 2773,
@@ -7455,7 +8045,24 @@
     0.13,
     0.079,
     0.175
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 2009,
+     "avgPlace": 4.68,
+     "top4": 0.468
+    },
+    "tank": {
+     "games": 626,
+     "avgPlace": 4.52,
+     "top4": 0.494
+    },
+    "dmg": {
+     "games": 23,
+     "avgPlace": 5,
+     "top4": 0.391
+    }
+   }
   },
   "da_annie19": {
    "games": 2129,
@@ -7601,6 +8208,23 @@
     0.014,
     0.083
    ],
+   "split": {
+    "light": {
+     "games": 1903,
+     "avgPlace": 4.62,
+     "top4": 0.47
+    },
+    "tank": {
+     "games": 144,
+     "avgPlace": 4.65,
+     "top4": 0.5
+    },
+    "dmg": {
+     "games": 52,
+     "avgPlace": 4.87,
+     "top4": 0.442
+    }
+   },
    "traitItems": {
     "DA_Arcanist19": {
      "on": 1632,
@@ -7999,7 +8623,19 @@
     0.02,
     0.071,
     0.851
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 1846,
+     "avgPlace": 4.5,
+     "top4": 0.496
+    },
+    "light": {
+     "games": 147,
+     "avgPlace": 4.94,
+     "top4": 0.408
+    }
+   }
   },
   "da_elise19": {
    "games": 650,
@@ -8144,7 +8780,24 @@
     0.045,
     0.014,
     0.034
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 621,
+     "avgPlace": 4.72,
+     "top4": 0.47
+    },
+    "dmg": {
+     "games": 7,
+     "avgPlace": 4.29,
+     "top4": 0.571
+    },
+    "tank": {
+     "games": 19,
+     "avgPlace": 5.32,
+     "top4": 0.368
+    }
+   }
   },
   "da_viego19": {
    "games": 1875,
@@ -8290,6 +8943,18 @@
     0.033,
     0.197
    ],
+   "split": {
+    "light": {
+     "games": 1395,
+     "avgPlace": 4.47,
+     "top4": 0.513
+    },
+    "dmg": {
+     "games": 421,
+     "avgPlace": 4.54,
+     "top4": 0.48
+    }
+   },
    "traitItems": {
     "DA_Mosher19": {
      "on": 1251,
@@ -8506,7 +9171,19 @@
     0.066,
     0.13,
     0.667
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 551,
+     "avgPlace": 4.57,
+     "top4": 0.49
+    },
+    "light": {
+     "games": 138,
+     "avgPlace": 4.62,
+     "top4": 0.5
+    }
+   }
   },
   "da_yorick19": {
    "games": 2454,
@@ -8651,7 +9328,24 @@
     0.121,
     0.132,
     0.381
-   ]
+   ],
+   "split": {
+    "tank": {
+     "games": 1166,
+     "avgPlace": 4.39,
+     "top4": 0.525
+    },
+    "light": {
+     "games": 1177,
+     "avgPlace": 4.76,
+     "top4": 0.463
+    },
+    "dmg": {
+     "games": 24,
+     "avgPlace": 3.83,
+     "top4": 0.583
+    }
+   }
   },
   "da_mordekaiser19": {
    "games": 333,
@@ -8790,7 +9484,19 @@
     0.084,
     0.264,
     0.523
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 250,
+     "avgPlace": 4.26,
+     "top4": 0.544
+    },
+    "light": {
+     "games": 68,
+     "avgPlace": 5.06,
+     "top4": 0.382
+    }
+   }
   },
   "da_rakan19": {
    "games": 707,
@@ -8929,7 +9635,24 @@
     0.173,
     0.194,
     0.289
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 290,
+     "avgPlace": 2.18,
+     "top4": 0.917
+    },
+    "dmg": {
+     "games": 218,
+     "avgPlace": 1.89,
+     "top4": 0.963
+    },
+    "tank": {
+     "games": 80,
+     "avgPlace": 1.81,
+     "top4": 1
+    }
+   }
   },
   "da_19_ahri": {
    "games": 2791,
@@ -9075,6 +9798,23 @@
     0.09,
     0.765
    ],
+   "split": {
+    "dmg": {
+     "games": 2370,
+     "avgPlace": 4.35,
+     "top4": 0.533
+    },
+    "light": {
+     "games": 406,
+     "avgPlace": 4.28,
+     "top4": 0.544
+    },
+    "tank": {
+     "games": 3,
+     "avgPlace": 5.67,
+     "top4": 0.333
+    }
+   },
    "traitItems": {
     "DA_Choreographer19": {
      "on": 2586,
@@ -9306,7 +10046,24 @@
     0.107,
     0.118,
     0.397
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 1596,
+     "avgPlace": 4.32,
+     "top4": 0.539
+    },
+    "tank": {
+     "games": 1328,
+     "avgPlace": 4.17,
+     "top4": 0.571
+    },
+    "dmg": {
+     "games": 237,
+     "avgPlace": 4.16,
+     "top4": 0.582
+    }
+   }
   },
   "da_tibbers19": {
    "games": 597,
@@ -9451,7 +10208,24 @@
     0.107,
     0.032,
     0.095
-   ]
+   ],
+   "split": {
+    "tank": {
+     "games": 67,
+     "avgPlace": 4.82,
+     "top4": 0.478
+    },
+    "light": {
+     "games": 487,
+     "avgPlace": 4.42,
+     "top4": 0.511
+    },
+    "dmg": {
+     "games": 3,
+     "avgPlace": 5,
+     "top4": 0.333
+    }
+   }
   },
   "da_aurora19": {
    "games": 987,
@@ -9596,7 +10370,19 @@
     0.105,
     0.142,
     0.464
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 371,
+     "avgPlace": 4.7,
+     "top4": 0.485
+    },
+    "dmg": {
+     "games": 587,
+     "avgPlace": 4.52,
+     "top4": 0.499
+    }
+   }
   },
   "da_missfortune19": {
    "games": 899,
@@ -9735,7 +10521,19 @@
     0.147,
     0.156,
     0.306
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 453,
+     "avgPlace": 4.64,
+     "top4": 0.47
+    },
+    "dmg": {
+     "games": 405,
+     "avgPlace": 3.91,
+     "top4": 0.61
+    }
+   }
   },
   "da_gwen19": {
    "games": 545,
@@ -9874,7 +10672,24 @@
     0.119,
     0.187,
     0.407
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 293,
+     "avgPlace": 3.84,
+     "top4": 0.642
+    },
+    "light": {
+     "games": 186,
+     "avgPlace": 5.01,
+     "top4": 0.387
+    },
+    "tank": {
+     "games": 7,
+     "avgPlace": 3.86,
+     "top4": 0.714
+    }
+   }
   },
   "da_illaoi19": {
    "games": 738,
@@ -10019,7 +10834,19 @@
     0.046,
     0.026,
     0.081
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 645,
+     "avgPlace": 4.53,
+     "top4": 0.505
+    },
+    "tank": {
+     "games": 72,
+     "avgPlace": 4.82,
+     "top4": 0.472
+    }
+   }
   },
   "da_renekton19": {
    "games": 968,
@@ -10164,7 +10991,24 @@
     0.071,
     0.034,
     0.206
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 150,
+     "avgPlace": 4.52,
+     "top4": 0.493
+    },
+    "light": {
+     "games": 726,
+     "avgPlace": 4.72,
+     "top4": 0.474
+    },
+    "tank": {
+     "games": 72,
+     "avgPlace": 4.19,
+     "top4": 0.583
+    }
+   }
   },
   "da_ashe19": {
    "games": 382,
@@ -10310,6 +11154,18 @@
     0.086,
     0.516
    ],
+   "split": {
+    "dmg": {
+     "games": 228,
+     "avgPlace": 4.29,
+     "top4": 0.539
+    },
+    "light": {
+     "games": 152,
+     "avgPlace": 4.89,
+     "top4": 0.441
+    }
+   },
    "traitItems": {
     "DA_Swiftstriker19": {
      "on": 289,
@@ -10528,7 +11384,19 @@
     0.048,
     0.013,
     0.016
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 1677,
+     "avgPlace": 4.57,
+     "top4": 0.501
+    },
+    "tank": {
+     "games": 37,
+     "avgPlace": 4.54,
+     "top4": 0.486
+    }
+   }
   },
   "da_yasuo19": {
    "games": 493,
@@ -10668,6 +11536,23 @@
     0.14,
     0.276
    ],
+   "split": {
+    "light": {
+     "games": 253,
+     "avgPlace": 5,
+     "top4": 0.407
+    },
+    "dmg": {
+     "games": 183,
+     "avgPlace": 4.42,
+     "top4": 0.525
+    },
+    "tank": {
+     "games": 10,
+     "avgPlace": 3.3,
+     "top4": 0.8
+    }
+   },
    "traitItems": {
     "DA_TrueDamage19": {
      "on": 160,
@@ -10886,7 +11771,24 @@
     0.053,
     0.197,
     0.649
-   ]
+   ],
+   "split": {
+    "tank": {
+     "games": 493,
+     "avgPlace": 4.43,
+     "top4": 0.499
+    },
+    "light": {
+     "games": 93,
+     "avgPlace": 5.29,
+     "top4": 0.323
+    },
+    "dmg": {
+     "games": 4,
+     "avgPlace": 5.75,
+     "top4": 0.25
+    }
+   }
   },
   "da_briar19": {
    "games": 477,
@@ -11031,7 +11933,24 @@
     0.061,
     0.071,
     0.44
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 228,
+     "avgPlace": 4.8,
+     "top4": 0.461
+    },
+    "dmg": {
+     "games": 224,
+     "avgPlace": 4.57,
+     "top4": 0.451
+    },
+    "tank": {
+     "games": 6,
+     "avgPlace": 4.17,
+     "top4": 0.667
+    }
+   }
   },
   "da_renataglasc19": {
    "games": 588,
@@ -11176,7 +12095,19 @@
     0.054,
     0.077,
     0.485
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 254,
+     "avgPlace": 4.86,
+     "top4": 0.417
+    },
+    "dmg": {
+     "games": 326,
+     "avgPlace": 4.58,
+     "top4": 0.491
+    }
+   }
   },
   "da_alistar19": {
    "games": 377,
@@ -11315,7 +12246,19 @@
     0.048,
     0.146,
     0.721
-   ]
+   ],
+   "split": {
+    "tank": {
+     "games": 313,
+     "avgPlace": 4.58,
+     "top4": 0.479
+    },
+    "light": {
+     "games": 56,
+     "avgPlace": 4.63,
+     "top4": 0.5
+    }
+   }
   },
   "da_karthus19": {
    "games": 420,
@@ -11460,7 +12403,19 @@
     0.102,
     0.036,
     0.155
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 336,
+     "avgPlace": 4.85,
+     "top4": 0.435
+    },
+    "dmg": {
+     "games": 77,
+     "avgPlace": 5.38,
+     "top4": 0.325
+    }
+   }
   },
   "da_sett19": {
    "games": 498,
@@ -11605,7 +12560,24 @@
     0.04,
     0.02,
     0.092
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 436,
+     "avgPlace": 5.2,
+     "top4": 0.353
+    },
+    "dmg": {
+     "games": 20,
+     "avgPlace": 4.05,
+     "top4": 0.6
+    },
+    "tank": {
+     "games": 34,
+     "avgPlace": 5.15,
+     "top4": 0.441
+    }
+   }
   },
   "da_nidalee19": {
    "games": 1211,
@@ -11744,7 +12716,24 @@
     0.147,
     0.125,
     0.195
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 685,
+     "avgPlace": 3.46,
+     "top4": 0.691
+    },
+    "dmg": {
+     "games": 360,
+     "avgPlace": 3.17,
+     "top4": 0.744
+    },
+    "tank": {
+     "games": 7,
+     "avgPlace": 4.57,
+     "top4": 0.429
+    }
+   }
   },
   "da_neeko19": {
    "games": 1267,
@@ -11889,7 +12878,19 @@
     0.051,
     0.056,
     0.52
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 538,
+     "avgPlace": 4.79,
+     "top4": 0.461
+    },
+    "dmg": {
+     "games": 724,
+     "avgPlace": 4.2,
+     "top4": 0.575
+    }
+   }
   },
   "da_evelynn19": {
    "games": 847,
@@ -12035,6 +13036,18 @@
     0.084,
     0.207
    ],
+   "split": {
+    "dmg": {
+     "games": 234,
+     "avgPlace": 3.53,
+     "top4": 0.705
+    },
+    "light": {
+     "games": 539,
+     "avgPlace": 4.5,
+     "top4": 0.495
+    }
+   },
    "traitItems": {
     "DA_Renegade19": {
      "on": 271,
@@ -12253,7 +13266,24 @@
     0.102,
     0.059,
     0.09
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 1261,
+     "avgPlace": 4.3,
+     "top4": 0.54
+    },
+    "tank": {
+     "games": 172,
+     "avgPlace": 5.02,
+     "top4": 0.442
+    },
+    "dmg": {
+     "games": 18,
+     "avgPlace": 4.61,
+     "top4": 0.5
+    }
+   }
   },
   "da_akalikda19": {
    "games": 606,
@@ -12392,7 +13422,24 @@
     0.17,
     0.213,
     0.294
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 247,
+     "avgPlace": 4.07,
+     "top4": 0.579
+    },
+    "dmg": {
+     "games": 285,
+     "avgPlace": 3.31,
+     "top4": 0.751
+    },
+    "tank": {
+     "games": 4,
+     "avgPlace": 2,
+     "top4": 1
+    }
+   }
   },
   "da_ezreal19": {
    "games": 394,
@@ -12537,7 +13584,19 @@
     0.069,
     0.043,
     0.175
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 85,
+     "avgPlace": 5.14,
+     "top4": 0.388
+    },
+    "light": {
+     "games": 307,
+     "avgPlace": 4.66,
+     "top4": 0.463
+    }
+   }
   },
   "da_syndra19": {
    "games": 575,
@@ -12682,7 +13741,19 @@
     0.115,
     0.031,
     0.049
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 518,
+     "avgPlace": 4.56,
+     "top4": 0.51
+    },
+    "dmg": {
+     "games": 44,
+     "avgPlace": 4.52,
+     "top4": 0.5
+    }
+   }
   },
   "da_ekko19": {
    "games": 1586,
@@ -12828,6 +13899,23 @@
     0.057,
     0.159
    ],
+   "split": {
+    "light": {
+     "games": 1226,
+     "avgPlace": 4.47,
+     "top4": 0.523
+    },
+    "tank": {
+     "games": 304,
+     "avgPlace": 4.54,
+     "top4": 0.503
+    },
+    "dmg": {
+     "games": 11,
+     "avgPlace": 4.82,
+     "top4": 0.455
+    }
+   },
    "traitItems": {
     "DA_TrueDamage19": {
      "on": 267,
@@ -13036,7 +14124,19 @@
     0.063,
     0.112,
     0.6
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 360,
+     "avgPlace": 4.81,
+     "top4": 0.419
+    },
+    "light": {
+     "games": 139,
+     "avgPlace": 4.55,
+     "top4": 0.453
+    }
+   }
   },
   "da_wukong19": {
    "games": 409,
@@ -13175,7 +14275,24 @@
     0.056,
     0.139,
     0.616
-   ]
+   ],
+   "split": {
+    "tank": {
+     "games": 292,
+     "avgPlace": 4.57,
+     "top4": 0.466
+    },
+    "light": {
+     "games": 94,
+     "avgPlace": 5.14,
+     "top4": 0.372
+    },
+    "dmg": {
+     "games": 6,
+     "avgPlace": 5.5,
+     "top4": 0.167
+    }
+   }
   },
   "da_leesin19": {
    "games": 290,
@@ -13314,7 +14431,24 @@
     0.124,
     0.214,
     0.434
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 176,
+     "avgPlace": 3.48,
+     "top4": 0.688
+    },
+    "light": {
+     "games": 83,
+     "avgPlace": 4.82,
+     "top4": 0.386
+    },
+    "tank": {
+     "games": 4,
+     "avgPlace": 5,
+     "top4": 0.5
+    }
+   }
   },
   "da_janna19": {
    "games": 355,
@@ -13453,7 +14587,19 @@
     0.118,
     0.169,
     0.456
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 213,
+     "avgPlace": 4.07,
+     "top4": 0.559
+    },
+    "light": {
+     "games": 121,
+     "avgPlace": 5.38,
+     "top4": 0.322
+    }
+   }
   },
   "da_yuumi19": {
    "games": 1977,
@@ -13599,6 +14745,23 @@
     0.215,
     0.262
    ],
+   "split": {
+    "light": {
+     "games": 1020,
+     "avgPlace": 4.66,
+     "top4": 0.47
+    },
+    "dmg": {
+     "games": 902,
+     "avgPlace": 4.25,
+     "top4": 0.552
+    },
+    "tank": {
+     "games": 4,
+     "avgPlace": 3.25,
+     "top4": 1
+    }
+   },
    "traitItems": {
     "DA_Encore19": {
      "on": 1877,
@@ -13902,7 +15065,19 @@
     0.112,
     0.047,
     0.29
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 414,
+     "avgPlace": 4.68,
+     "top4": 0.476
+    },
+    "light": {
+     "games": 821,
+     "avgPlace": 4.22,
+     "top4": 0.575
+    }
+   }
   },
   "da_alune19": {
    "games": 1872,
@@ -14042,6 +15217,23 @@
     0.183,
     0.437
    ],
+   "split": {
+    "light": {
+     "games": 718,
+     "avgPlace": 4.43,
+     "top4": 0.51
+    },
+    "dmg": {
+     "games": 1117,
+     "avgPlace": 4.42,
+     "top4": 0.53
+    },
+    "tank": {
+     "games": 4,
+     "avgPlace": 3.5,
+     "top4": 0.75
+    }
+   },
    "traitItems": {
     "DA_Prodigy19": {
      "on": 1644,
@@ -14250,7 +15442,24 @@
     0.112,
     0.097,
     0.171
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 1095,
+     "avgPlace": 4.39,
+     "top4": 0.535
+    },
+    "dmg": {
+     "games": 384,
+     "avgPlace": 4.59,
+     "top4": 0.464
+    },
+    "tank": {
+     "games": 12,
+     "avgPlace": 3.67,
+     "top4": 0.667
+    }
+   }
   },
   "da_zac19": {
    "games": 2228,
@@ -14395,7 +15604,24 @@
     0.047,
     0.107,
     0.72
-   ]
+   ],
+   "split": {
+    "tank": {
+     "games": 1794,
+     "avgPlace": 4.36,
+     "top4": 0.541
+    },
+    "light": {
+     "games": 397,
+     "avgPlace": 4.94,
+     "top4": 0.418
+    },
+    "dmg": {
+     "games": 9,
+     "avgPlace": 4.67,
+     "top4": 0.444
+    }
+   }
   },
   "da_taliyah19": {
    "games": 754,
@@ -14535,6 +15761,18 @@
     0.21,
     0.521
    ],
+   "split": {
+    "dmg": {
+     "games": 544,
+     "avgPlace": 4.27,
+     "top4": 0.563
+    },
+    "light": {
+     "games": 197,
+     "avgPlace": 4.91,
+     "top4": 0.437
+    }
+   },
    "traitItems": {
     "DA_Encore19": {
      "on": 552,
@@ -14766,7 +16004,19 @@
     0.13,
     0.044,
     0.077
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 372,
+     "avgPlace": 4.82,
+     "top4": 0.438
+    },
+    "dmg": {
+     "games": 49,
+     "avgPlace": 4.41,
+     "top4": 0.571
+    }
+   }
   },
   "da_draven19": {
    "games": 934,
@@ -14911,7 +16161,19 @@
     0.113,
     0.139,
     0.387
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 486,
+     "avgPlace": 4.47,
+     "top4": 0.506
+    },
+    "light": {
+     "games": 438,
+     "avgPlace": 4.61,
+     "top4": 0.509
+    }
+   }
   },
   "da_graves19": {
    "games": 1690,
@@ -15057,6 +16319,18 @@
     0.216,
     0.576
    ],
+   "split": {
+    "light": {
+     "games": 324,
+     "avgPlace": 4.61,
+     "top4": 0.478
+    },
+    "dmg": {
+     "games": 1308,
+     "avgPlace": 4.4,
+     "top4": 0.53
+    }
+   },
    "traitItems": {
     "DA_OceanSong19": {
      "on": 1510,
@@ -15284,7 +16558,19 @@
     0.071,
     0.007,
     0.016
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 1331,
+     "avgPlace": 4.49,
+     "top4": 0.518
+    },
+    "dmg": {
+     "games": 28,
+     "avgPlace": 4.89,
+     "top4": 0.357
+    }
+   }
   },
   "da_zoe19": {
    "games": 416,
@@ -15429,7 +16715,19 @@
     0.058,
     0.024,
     0.055
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 383,
+     "avgPlace": 4.89,
+     "top4": 0.433
+    },
+    "dmg": {
+     "games": 30,
+     "avgPlace": 5.93,
+     "top4": 0.3
+    }
+   }
   },
   "da_qiyana19": {
    "games": 271,
@@ -15574,7 +16872,19 @@
     0.066,
     0.077,
     0.31
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 102,
+     "avgPlace": 3.94,
+     "top4": 0.598
+    },
+    "light": {
+     "games": 161,
+     "avgPlace": 5.19,
+     "top4": 0.379
+    }
+   }
   },
   "da_kennen19": {
    "games": 411,
@@ -15719,7 +17029,24 @@
     0.044,
     0.022,
     0.056
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 374,
+     "avgPlace": 5,
+     "top4": 0.422
+    },
+    "tank": {
+     "games": 12,
+     "avgPlace": 5.33,
+     "top4": 0.333
+    },
+    "dmg": {
+     "games": 19,
+     "avgPlace": 4.84,
+     "top4": 0.263
+    }
+   }
   },
   "da_baronnashor19": {
    "games": 126,
@@ -15858,7 +17185,24 @@
     0.151,
     0.238,
     0.405
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 71,
+     "avgPlace": 2.61,
+     "top4": 0.873
+    },
+    "light": {
+     "games": 32,
+     "avgPlace": 3.38,
+     "top4": 0.75
+    },
+    "tank": {
+     "games": 4,
+     "avgPlace": 3,
+     "top4": 1
+    }
+   }
   },
   "da_akali_truedamage19": {
    "games": 195,
@@ -15997,7 +17341,19 @@
     0.108,
     0.241,
     0.482
-   ]
+   ],
+   "split": {
+    "dmg": {
+     "games": 130,
+     "avgPlace": 4.62,
+     "top4": 0.515
+    },
+    "light": {
+     "games": 54,
+     "avgPlace": 4.54,
+     "top4": 0.5
+    }
+   }
   },
   "da_aphelios19": {
    "games": 428,
@@ -16136,7 +17492,19 @@
     0.138,
     0.133,
     0.322
-   ]
+   ],
+   "split": {
+    "light": {
+     "games": 226,
+     "avgPlace": 4.56,
+     "top4": 0.482
+    },
+    "dmg": {
+     "games": 194,
+     "avgPlace": 4.31,
+     "top4": 0.531
+    }
+   }
   }
  },
  "emblems": {
