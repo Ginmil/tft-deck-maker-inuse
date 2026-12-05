@@ -125,6 +125,14 @@ export function aggregate(matches, { queueId = 1100, setNumber = null, weightOf 
         // 도적의 장갑을 낀 판 (11/17 사용자: 케넨·나르처럼 템을 잘 안 드는 챔피언이 도적을 끼는지) + 낀 완성 아이템 개수 분포
         if (random) { ur.thief = (ur.thief || 0) + iw; ur.thiefPlace = (ur.thiefPlace || 0) + iw * place; }
         else { (ur.held ||= [0, 0, 0, 0])[Math.min(3, done.length)] += iw; }
+        // 아이템 방향별 성적 (12/5 사용자: 레넥톤은 원래 탱커인데 증강 "안전 요원 근무중"을 가면 딜러 — 증강은 경기 기록에 없어서
+        //   딜템 2개 이상 든 판 = 딜러, 탱템 2개 이상 = 탱커, 그 외(0~1개) = 가벼움 으로 나눠 판수·등수를 봄)
+        if (!random && w > 0) {
+          const off = offensive(u), tk = tanky(u);
+          const cls = off >= 2 && off > tk ? 'dmg' : tk >= 2 ? 'tank' : 'light';
+          const sp = ((ur.split ||= {})[cls] ||= { games: 0, sumPlace: 0, top4: 0 });
+          sp.games += w; sp.sumPlace += w * place; sp.top4 += place <= 4 ? w : 0;
+        }
         if (!random) for (const n of done) ur.items[n] = (ur.items[n] || 0) + iw; // 어떤 아이템을 끼는지 → 역할 판단
         // 내 시너지가 켜진 판 / 안 켜진 판의 아이템 (11/18 사용자: 처형자가 켜지면 스킬 치명타가 생겨 무한의 대검이 덜 필요함)
         // 내 시너지 = 챔피언 시너지 + 이 챔피언이 든 상징의 시너지
@@ -349,6 +357,8 @@ export function toWeights(stats, { prior = 30, strength = 0.35, min = 0.5, max =
     units[id] = { games: Math.round(r.games), avgPlace: round(r.sumPlace / r.games, 2), top4: round((r.top4 || 0) / r.games, 3), win: round((r.win || 0) / r.games, 3), carryRate: round(r.full / ig, 3), items, builds, stars, itemGames: Math.round(ig),
       ...(r.thief ? { thief: { rate: round(r.thief / ig, 3), games: Math.round(r.thief), avgPlace: round(r.thiefPlace / r.thief, 2) } } : {}),
       ...(r.held ? { held: r.held.map(x => round(x / ig, 3)) } : {}),
+      ...(r.split ? { split: Object.fromEntries(Object.entries(r.split).filter(([, v]) => v.games >= 3)
+        .map(([k, v]) => [k, { games: Math.round(v.games), avgPlace: round(v.sumPlace / v.games, 2), top4: round(v.top4 / v.games, 3) }])) } : {}),
       ...traitItemsOf(r) };
   }
   // 상징: 어떤 챔피언에게 몇 번 장착됐는지

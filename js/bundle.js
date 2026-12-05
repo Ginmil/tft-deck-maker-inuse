@@ -3365,6 +3365,7 @@ function dexChampHtml(c) {
     + dexStats(u.games, u.avgPlace, u.top4, u.win)
     + (stars ? `<div class="pills">${stars}</div>` : '')
     + itemHabitHtml(c)
+    + roleSplitHtml(c, u)
     + dexSec('랭커 3신기', dexBuildsHtml(u.builds), `${itemSpan() ? itemSpan() + ' · ' : ''}맨 위가 가장 많이 쓴 조합 · % = 상위 조합 중 비율`)
     + dexTraitItemsHtml(c, u)
     + dexSec('자주 낀 아이템', items ? `<div class="dexItems">${items}</div>` : '', `이 챔피언이 나온 판 중 낀 비율${itemSpan() ? ' · ' + itemSpan() : ''}`)
@@ -4179,7 +4180,46 @@ function mustEmblem(d) {
   const e = state.data?.emblems.find(x => x.id === top[0] || (x.ids || []).includes(top[0]));
   return e ? { name: e.name, rate: top[1] } : null;
 }
-const embTag = d => { const e = mustEmblem(d); return e ? ` <span class="embMust" title="랭커가 이 덱에서 ${esc(e.name)}을 ${Math.round(e.rate * 100)}% 판에서 썼어요">[상징]</span>` : ''; };
+const embTag = d => { const e = mustEmblem(d); return (e ? ` <span class="embMust" title="랭커가 이 덱에서 ${esc(e.name)}을 ${Math.round(e.rate * 100)}% 판에서 썼어요">[상징]</span>` : '') + augTag(d); };
+// 역할을 바꾸는 증강 (12/5 사용자: 레넥톤은 원래 탱커인데 "안전 요원 근무중"을 가면 딜러).
+//   증강은 라이엇 경기 기록에 없어서, 그 챔피언이 딜템 2개 이상을 든 판을 "증강을 간 판"으로 추정 (집계 units[id].split)
+const ROLE_AUGS = { da_renekton19: { aug: '안전 요원 근무중', from: '탱커', to: '딜러' } };
+const roleAugOf = c => c && ROLE_AUGS[String(c.id).toLowerCase()];
+const dealCount = items => (items || []).filter(id => ['AD', 'AP', 'FLEX'].includes(itemObj(id)?.role)).length;
+/** 덱에서 증강으로 역할이 바뀐 챔피언 (핵심 캐리이거나 덱 3신기가 딜템 2개 이상) */
+function augChamps(d) {
+  const carry = carryOfDeck(d), out = [];
+  for (const c of d.team || []) {
+    const ra = roleAugOf(c); if (!ra) continue;
+    if ((carry && (carry.base || carry.id) === (c.base || c.id)) || dealCount(d.builds?.[c.id]?.items) >= 2) out.push({ c, ...ra });
+  }
+  return out;
+}
+function augTag(d) {
+  const a = augChamps(d)[0];
+  return a ? ` <span class="embMust augTag" title="${esc(a.c.name)}이(가) 딜템을 드는 덱 — 증강 '${esc(a.aug)}'을 가면 ${esc(a.from)} → ${esc(a.to)} (증강은 경기 기록에 없어 아이템으로 추정)">[증강]</span>` : '';
+}
+/** 아이템 방향별 성적 (딜템 2개+ / 탱템 2개+ / 0~1개) */
+function roleSplitHtml(c, u) {
+  const sp = u?.split; if (!sp) return '';
+  const ra = roleAugOf(c), tot = Object.values(sp).reduce((s, v) => s + v.games, 0);
+  const share = k => (sp[k]?.games || 0) / (tot || 1);
+  const dual = share('dmg') >= 0.08 && share('tank') >= 0.08 && tot >= 30;
+  if (!ra && !dual) return '';
+  const row = (k, label) => sp[k] ? `<span class="pill">${label} ${sp[k].avgPlace}등 · ${sp[k].games.toLocaleString()}판 (${Math.round(share(k) * 100)}%)</span>` : '';
+  const pills = `<div class="pills">${row('dmg', ra ? `${ra.to}(딜템 2개+)` : '딜템 2개+')}${row('tank', '탱템 2개+')}${row('light', '아이템 0~1개')}</div>`;
+  return ra ? dexSec(`증강 "${esc(ra.aug)}"`, pills, `이 증강을 가면 ${esc(ra.from)} → ${esc(ra.to)}. 증강은 라이엇 경기 기록에 없어서 딜템 2개 이상 든 판을 증강을 간 판으로 봤어요`)
+    : dexSec('아이템 방향', pills, '딜템·탱템 두 방향으로 다 쓰여요 — 증강·상황에 따라 역할이 바뀌는 챔피언일 수 있어요');
+}
+/** 덱 상세: 증강 챔피언의 딜러 판 vs 그 외 */
+function augDeckHtml(d) {
+  const list = augChamps(d); if (!list.length) return '';
+  return `<div class="dSec"><h3>증강</h3>${list.map(a => {
+    const sp = unitStatFor(a.c)?.split || {}, dm = sp.dmg, rest = ['tank', 'light'].map(k => sp[k]).filter(Boolean);
+    const rg = rest.reduce((s, v) => s + v.games, 0), rp = rg ? (rest.reduce((s, v) => s + v.games * v.avgPlace, 0) / rg).toFixed(2) : null;
+    return `<p class="real">이 덱의 ${esc(a.c.name)}은(는) 딜템을 들어요 → 증강 <b>"${esc(a.aug)}"</b>을 가야 ${esc(a.to)}가 돼요(추정).${dm ? ` 랭커 기록: ${esc(a.c.name)} ${a.to} 판 ${dm.games.toLocaleString()}판 ${dm.avgPlace}등${rp ? ` · 그 외 ${rg.toLocaleString()}판 ${rp}등` : ''}.` : ''} 증강은 경기 기록에 없어서 딜템 2개 이상 든 판으로 셌어요.</p>`;
+  }).join('')}</div>`;
+}
 // 밸류덱 이름에 구분 붙이기 (11/23 사용자: 8레벨·9레벨 둘 다 "드레이븐 밸류" — 앞은 나무정령 밸류, 뒤는 장로 드래곤 밸류)
 //  보드에 장로 드래곤(2칸 특수 기물)이 있으면 "장로 드래곤", 없으면 주력(우연히 켜진) 시너지. 캐리 이름에 이미 있으면 생략.
 function valueLabel(d) {
@@ -4401,7 +4441,7 @@ function tierDetailHtml(x, byId) {
       <button class="btn small primary toBuilder dTopBd" data-reg="${regMain}" title="이 덱을 배치툴에 세우기">배치툴</button></div>
     <div class="dStats"><div><b>${m.avgPlace.toFixed(2)}</b><span>평균 등수${patchDelta(m)}</span></div><div><b>${pct(m.top4)}</b><span>순방</span></div><div><b>${pct(m.win)}</b><span>1등</span></div><div><b>${(x.tierGames || m.games).toLocaleString()}</b><span>판</span></div></div>
     <div class="dSec"><h3>구성 · ${x.level || m.level}레벨</h3>${x.loose ? looseNote(x) : ''}${realNote}<div class="tBoard">${units}</div></div>
-    ${builds ? `<div class="dSec"><h3>랭커 3신기</h3>${builds}</div>` : ''}
+    ${builds ? `<div class="dSec"><h3>랭커 3신기</h3>${builds}</div>` : ''}${augDeckHtml(x)}
     <div class="dSec"><h3>시너지</h3><div class="tTraits">${traits}${eclipseOn(x) ? `<span class="tTr hiddenTr" title="햇빛 3 + 달빛 3 이상이면 켜지는 숨은 시너지">일월식 <small>히든</small></span>` : ''}</div></div>
     ${altHtml}${vers}
     <div class="dCta"><button class="btn primary toBuilder" data-reg="${regMain}">배치툴에서 열기</button></div>`;
@@ -4588,7 +4628,7 @@ function removeOne(arr, v) { const i = arr.indexOf(v); if (i >= 0) arr.splice(i,
 // ---------------- 시작 ----------------
 bind();
 // 점검용(콘솔·테스트): 메타 덱 계산 결과를 그대로 볼 수 있게
-window.__tftDebug = { tierList: (g, o) => tierList(g, o), metaDecks: n => metaDecks(n), state, tiers: () => tierDecks, grouped: () => groupedDecks(), carryOfDeck: d => carryOfDeck(d), deckName: d => deckName(d), deckType: d => deckType(d) };
+window.__tftDebug = { tierList: (g, o) => tierList(g, o), metaDecks: n => metaDecks(n), state, tiers: () => tierDecks, grouped: () => groupedDecks(), carryOfDeck: d => carryOfDeck(d), deckName: d => deckName(d), deckType: d => deckType(d), dualRole: () => state.data.champions.map(c => ({ c: c.name, s: unitStatFor(c)?.split })).filter(x => x.s && (x.s.dmg?.games || 0) >= 10 && (x.s.tank?.games || 0) >= 10) };
 if (window.TFT_WEIGHTS) state.weights = window.TFT_WEIGHTS; // data/weights.js 가 있으면 자동 사용
 const cached = store.get(CACHE_KEY);
 iconMapReady.then(start);
