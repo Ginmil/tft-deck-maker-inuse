@@ -2377,17 +2377,9 @@ function bdToast(msg) {
 
 
 const $ = id => document.getElementById(id);
-// 12/5: 원본(세트 18 고정)과 INuse 는 같은 주소(ginmil.github.io)라 localStorage 를 같이 씀 →
-//   INuse 가 원본 키에 세트 19 데이터를 덮어써서 원본 사이트까지 세트 19로 보였음. INuse 는 자기 키만 쓰고, 원본 키에 남긴 세트 19 캐시는 지움
+// 12/5·12/9: 원본(세트 18 고정)과 INuse 는 같은 주소(ginmil.github.io)라 브라우저 저장 공간(localStorage)을 같이 씀.
+//   INuse 는 'tft-deck-maker-inuse:' 로 시작하는 자기 키만 읽고 씀 — 원본 키('tft-deck-maker:…')는 읽지도 지우지도 않음
 const KEY_PREFIX = 'tft-deck-maker-inuse:';
-(() => { try {
-  for (let i = localStorage.length - 1; i >= 0; i--) {
-    const k = localStorage.key(i);
-    if (!k || !k.startsWith('tft-deck-maker:data:')) continue;
-    const n = JSON.parse(localStorage.getItem(k) || 'null')?.set?.number;
-    if (n && n !== 18) localStorage.removeItem(k); // 원본 사이트 캐시 중 세트 18이 아닌 것 (INuse 가 쓴 것)
-  }
-} catch { /* 무시 */ } })();
 const CACHE_KEY = `${KEY_PREFIX}data:v${ADAPTER_VERSION}`; // 어댑터를 고치면 버전을 올려 옛 캐시를 무시
 const URL_KEY = KEY_PREFIX + 'url';
 

@@ -1,7 +1,7 @@
 // =============================================================
 // 라이엇 공식 API로 상위 랭커 경기를 모아 시너지별 가중치 파일을 만듭니다.
 //
-// 사용법 (tft-deck-maker 폴더에서):
+// 사용법 (tft-deck-maker-inuse 폴더에서):
 //   1) tools/config.example.json 을 복사해서 tools/config.json 으로 이름 바꾸기
 //   2) config.json 의 apiKey 에 개발자 포털에서 받은 RGAPI-... 키 넣기
 //   3) node tools/collect-stats.mjs

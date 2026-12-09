@@ -1,19 +1,32 @@
-# TFT 덱 메이커 — 작업 안내서 (Claude용)
+# TFT Deck Maker - INuse — 작업 안내서 (Claude용)
 
-## ⚠ 이 저장소는 INuse 버전 (12/2 생성)
-- `Ginmil/tft-deck-maker-inuse` = 세트 19부터 계속 업데이트하는 버전, 사이트 https://ginmil.github.io/tft-deck-maker-inuse/ , 이름 "TFT Deck Maker - INuse".
-- 원본 `Ginmil/tft-deck-maker` 는 대학 최종보고서·시연용 세트 18 고정본 → **원본은 건드리지 않음**(사용자 12/2).
-- 원본 2125c44 에서 히스토리 없이 시작. 풀어 둔 것: 수집·사본 워크플로 schedule 복구(if:false 삭제), `SET_FROZEN = false`, `setNumber: 19`, patches.json 에 19.1(12/1, 날짜 확인 필요).
+## 0. 원본과 분리 규칙 (12/9 사용자: "INuse 를 건드려도 덱 메이커는 하나도 건드리지 않게")
+| | 원본 `Ginmil/tft-deck-maker` | INuse `Ginmil/tft-deck-maker-inuse` (이 저장소) |
+|---|---|---|
+| 용도 | 대학 최종보고서·시연, **세트 18 고정** | 세트 19부터 계속 업데이트 |
+| 사이트 | https://ginmil.github.io/tft-deck-maker/ | https://ginmil.github.io/tft-deck-maker-inuse/ |
+| 작업 폴더 | /home/claude/tft-deck-maker — **읽기 전용**(로컬 push 주소를 막아 둠) | /home/claude/tft-deck-maker-inuse |
+| 수집·사본 워크플로 | 꺼짐(`if: false`, 트리거 없음) | 매일 실행 |
+| 라이엇 키 Secret | 없음(안 씀) | `RIOT_API_KEY` (개발 키, 매일 만료) |
+| 브라우저 저장 키 | `tft-deck-maker:…` | `tft-deck-maker-inuse:…` 만 읽고 씀 |
+- **원본 저장소에는 커밋·푸시·워크플로 실행·Secret 변경을 하지 않는다.** 원본 코드를 참고만 하고, 고칠 일은 INuse 에서.
+- 같은 주소(ginmil.github.io)라 브라우저 저장 공간이 같은 곳에 있음 → 저장 키 접두사로 나눔. 주소까지 나누려면 INuse 를 GitHub 조직으로 옮김(시연 뒤 예정, 사용자가 조직 생성·이전).
+
+## 1. INuse 진행 기록
+- 이름 "TFT Deck Maker - INuse". 원본 2125c44 에서 히스토리 없이 시작.
+- 풀어 둔 것: 수집·사본 워크플로 schedule 복구(if:false 삭제), `SET_FROZEN = false`, `setNumber: 19`, patches.json 에 19.1(12/1, 날짜 확인 필요).
 - 12/2 확인: Community Dragon latest·pbe 둘 다 아직 세트 19 없음(최고 18). 어댑터는 가장 높은 세트를 자동으로 고르므로 올라오면 snapshot 워크플로가 바꿈 → 그때 세트 18 전용 처리 점검 필요: 화신 럭스 형태·`TRAIT_ADDITIONS`(18.7 수동 시너지)·`UNIT_ALIAS`(큰 나르)·일월식 히든·나무정령 식물·협곡야수 표식·게임 팀 코드 `TFTSet18`·`ITEM_ROLES`·`DA_` 접두사. 세트 19 첫 수집 전까지 weights.json 은 세트 18 그대로라 사본과 어긋날 수 있음.
 - 12/2 점검: 세트 18 전용 코드는 대부분 id 로 걸려 있어 세트 19에선 그냥 안 쓰임(일월식 `DA_18_Solar/Lunar`, 협곡야수 `/Riftbeast/`, `TRAIT_ADDITIONS`, `UNIT_ALIAS`). 럭스 통계 키 정규식만 `/lux/` → `/^da_lux18/` 로 좁힘(세트 19 다른 럭스가 da_lux18_base 로 묶이지 않게). 게임 팀 코드(`planner-codes.mjs`)는 사본의 set.key 로 자동. 앱은 weights.setNumber ≠ 세트 번호면 통계를 안 씀(메타 덱·티어 비어 보임), 수집은 그 세트 경기가 0이면 오류로 끝나 weights 를 덮어쓰지 않음 → 세트 19 사본이 먼저 바뀌어도 깨지진 않음.
 - **12/4 B안 — 세트 데이터 추정**(사용자 결정: 임시방편, Community Dragon 이 올라오면 자동 교체·추정본은 비교용): 세트 19 시작 3일째에도 CDragon latest·pbe 에 세트 19 없음. 라이엇 공식 Data Dragon(16.23.1)엔 있지만 12월 개편 후 이름·코스트·그림만(시너지 연결·단계·설명·조합식 없음). `tools/infer-set.mjs` = Data Dragon + 경기 캐시(tools/cache) → 챔피언↔시너지(그 챔피언이 있는 판 97%+ 에 시너지 기록 + "인원 − 상징 = 후보 챔피언 수" 로 가짜 후보 제거), 단계 = tier 별 최소 인원(2판 이상), 아이템 역할·조합식은 직전 사본에서 같은 id 이어 씀(세트 19 아이템 id 가 세트 18 과 같음: DA_Deathblade 등), 상징 = `<시너지>_Emblem`(조합식 모름), 챔피언 역할 = 경기에서 든 아이템 역할 최다. 결과 data/set-inferred.json(항상) + set-snapshot.json(사본이 옛 세트거나 추정본일 때만). collect.yml: 수집 → infer-set → 추정 데이터로 다시 집계(AGGREGATE_ONLY) → 커밋. snapshot-set.mjs 는 CDragon 세트 < 사본 세트면 안 덮어씀. 앱: 캐시보다 사본이 새 세트(또는 추정본 갱신)면 사본, "불러오기"도 CDragon 에 없는 세트면 사본, 상단 "세트 19 임시 데이터" 안내. 아이콘 공용 `tools/icons-lib.mjs`. 첫 결과(15,328보드): 시너지 50개 중 인원 맞는 비율 평균 89% — **K/DA 18%·콜라보 3%·세라핀 인디/떠오르는 별/슈퍼스타 0%·프론트맨 67%** 는 특수 규칙으로 보임(사용자에게 게임 규칙 확인 요청), 세라핀은 시너지 없음으로 나옴, 7코스트 4명(내셔 남작·라칸·소나·스미치 — Data Dragon tier 7).
 - **12/4 세트 19 규칙(사용자)**: ① **해금 챔피언** = 조건을 달성해야 상점에 나옴. Data Dragon 은 코스트 7 로 표시 → 경기 rarity(0/1/2/4/6 = 1~5코)로 실제 코스트(내셔 남작·라칸·소나·스미치 = 4코), `unlock: true`, 도감 🔓. ② **K/DA = 별 개수로 셈**(2성 레오나 + 1성 이블린 = K/DA 3) → 추정 시 "기록 인원 = 후보 챔피언 별 합 + 상징 든 챔피언 별" 검증(95.6%, 예전 챔피언 수 기준 18%) → `traits[id].starCount`, 챔피언 `weights[K/DA] = 2`(덱 계산은 2성 기준 — 사용자: 대부분 2성 덱, 3성 리롤 덱은 3성 포함), `realBoardTeam` 은 랭커 보드의 실제 별, 배치툴 `bdTraitCounts` 는 칸의 별(상징도 별만큼), scorer 상징은 2. 단계 3/5/7/10/13/15. ③ **콜라보**(소나 프로듀서) = 판마다 랜덤(소나를 배치하면 밴드를 골라 그 시너지를 얻음) → 계산 불가, `special` 표시만. 프론트맨은 루시안 가짜 후보(갈리오와 늘 같이 씀)였음 → 후보 거르기를 끝까지 돌려 해결. 세라핀 = 경기 id `da_seraphine19_indie`, 고유 시너지가 인디→떠오르는 별→슈퍼스타로 바뀜 → 최빈(슈퍼스타 87%).
-- **12/5 저장 공간 분리**: 원본과 INuse 는 같은 주소(ginmil.github.io)라 localStorage 공유 → INuse 가 원본 키 `tft-deck-maker:data:v16` 에 세트 19를 써서 원본 사이트도 세트 19로 보였음(원본 코드는 안 바뀜). INuse 키는 `tft-deck-maker-inuse:` 접두(데이터·URL·저장한 보드), 시작할 때 원본 키 중 세트 18이 아닌 캐시를 지움.
+- **12/5 저장 공간 분리**: 원본과 INuse 는 같은 주소(ginmil.github.io)라 localStorage 공유 → INuse 가 원본 키 `tft-deck-maker:data:v16` 에 세트 19를 써서 원본 사이트도 세트 19로 보였음(원본 코드는 안 바뀜, 시연 브라우저는 원본 "불러오기"로 복구). INuse 키는 `tft-deck-maker-inuse:` 접두(데이터·URL·저장한 보드). 12/9: 원본 키 정리 코드도 뺌 → INuse 는 원본 키를 전혀 건드리지 않음.
 - **12/5 사용자 결정**: 시연(세트 18) 끝날 때까지 INuse 손대지 않음. 시연 뒤 INuse 저장소를 GitHub 조직(예: ginmil-tft)으로 옮겨 주소까지 분리(→ Secret `RIOT_API_KEY` 다시 넣기·Pages 켜기 확인). **원본 세트 18 사이트는 옮긴 뒤에도 그대로 세트 18을 볼 수 있게 유지**(원본 저장소 건드리지 않음).
 - 수집: 시즌 초 챌린저~마스터 0명 → `fallbackTiers` 다이아·에메랄드·플래티넘(weights.playerTiers). 12/4 첫 본수집 1,962판. GitHub 예약 실행은 새 저장소라 12/3 새벽엔 건너뜀, 12/4 새벽부터 돎. 개발 키 매일 만료(401 → Secret Update).
-- 아래 내용은 원본(세트 18) 기준 기록.
 
-사이트 이름은 11/17 "롤토체스 덱 메이커" → **"TFT 덱 메이커"**(사용자: 롤토체스는 별명, 정식 명칭은 전략적 팀 전투(TFT)). 헤더 아래 "전략적 팀 전투 · 세트 18".
+## 2. 코드 구조·기능 기록 (원본 세트 18 때 작성, INuse 가 그대로 이어받음)
+- 아래 날짜·수치는 세트 18 기준. 기능·구조 설명은 INuse 코드에도 그대로 맞음.
+
+- 사이트 이름은 11/17 "롤토체스 덱 메이커" → **"TFT 덱 메이커"**(사용자: 롤토체스는 별명, 정식 명칭은 전략적 팀 전투(TFT)). 헤더 아래 "전략적 팀 전투 · 세트 18".
 
 오우찬(GitHub: Ginmil)의 대학 프로젝트. 2026년 11월 말 **시연** 예정.
 사이트: https://ginmil.github.io/tft-deck-maker/ (GitHub Pages, main 브랜치 루트)
